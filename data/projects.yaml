@@ -30,6 +30,9 @@
       background: var(--pf-t--color--black)
     - repo: codeberg.org/pojntfx/pushrod
       background: var(--pf-t--color--blue--70)
+    - repo: tangled.org/felicitas.pojtinger.com/phial
+      background: var(--pf-t--color--teal--60)
+      icon: assets/meta/icon.svg
 - title: Apps
   projects:
     - repo: github.com/pojntfx/connmapper

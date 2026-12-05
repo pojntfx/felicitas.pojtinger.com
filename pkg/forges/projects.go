@@ -17,6 +17,7 @@ type ForgeType string
 const (
 	ForgeTypeGitHub  ForgeType = "github"
 	ForgeTypeForgejo ForgeType = "forgejo"
+	ForgeTypeTangled ForgeType = "tangled"
 )
 
 type ForgeConfig struct {
@@ -69,6 +70,7 @@ type Forges struct {
 	forges         map[string]ForgeConfig
 	githubClients  map[string]*github.Client
 	forgejoClients map[string]*forgejo.Client
+	tangledClients map[string]*tangledClient
 	ctx            context.Context
 }
 
@@ -82,6 +84,7 @@ func OpenForges(ctx context.Context, forgesList []ForgeConfig, tokens map[string
 		forges:         forgesMap,
 		githubClients:  map[string]*github.Client{},
 		forgejoClients: map[string]*forgejo.Client{},
+		tangledClients: map[string]*tangledClient{},
 		ctx:            ctx,
 	}
 
@@ -123,6 +126,9 @@ func OpenForges(ctx context.Context, forgesList []ForgeConfig, tokens map[string
 			}
 
 			f.forgejoClients[domain] = client
+
+		case ForgeTypeTangled:
+			f.tangledClients[domain] = newTangled(ctx, forge.API, forge.CDN)
 		}
 	}
 
@@ -172,6 +178,8 @@ func (f *Forges) fetchProject(input InputProject) (OutputProject, error) {
 		return f.fetchGitHubProject(domain, owner, repo, input, forge)
 	case ForgeTypeForgejo:
 		return f.fetchForgejoProject(domain, owner, repo, input, forge)
+	case ForgeTypeTangled:
+		return f.fetchTangledProject(domain, owner, repo, input, forge)
 	default:
 		return OutputProject{}, fmt.Errorf("unsupported forge type: %s", forge.Type)
 	}
@@ -292,4 +300,13 @@ func (f *Forges) fetchForgejoProject(domain, owner, repo string, input InputProj
 		ForgeIcon:   forge.Icon,
 		ForgeName:   forge.Name,
 	}, nil
+}
+
+func (f *Forges) fetchTangledProject(domain, owner, repo string, input InputProject, forge ForgeConfig) (OutputProject, error) {
+	client, ok := f.tangledClients[domain]
+	if !ok {
+		return OutputProject{}, fmt.Errorf("no Tangled client for forge domain: %s", domain)
+	}
+
+	return client.project(owner, repo, input, forge)
 }

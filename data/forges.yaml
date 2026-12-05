@@ -12,3 +12,8 @@
   icon: /img/codeberg.svg
   name: Codeberg
   shield: codeberg
+- domain: tangled.org
+  type: tangled
+  api: https://api.tangled.org/
+  cdn: https://tangled.org/
+  name: Tangled
