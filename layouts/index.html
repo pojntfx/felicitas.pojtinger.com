@@ -334,17 +334,19 @@
                                       >{{ .language }}</span
                                     >
                                   </div>
-                                  <div
-                                    class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center"
-                                  >
-                                    <i
-                                      class="fas fa-balance-scale"
-                                      aria-hidden="true"
-                                    ></i>
-                                    <span class="pf-v6-u-ml-sm"
-                                      >{{ .license }}</span
+                                  {{ if .license }}
+                                    <div
+                                      class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center"
                                     >
-                                  </div>
+                                      <i
+                                        class="fas fa-balance-scale"
+                                        aria-hidden="true"
+                                      ></i>
+                                      <span class="pf-v6-u-ml-sm"
+                                        >{{ .license }}</span
+                                      >
+                                    </div>
+                                  {{ end }}
                                 </div>
                                 <div
                                   class="pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-align-items-center"
