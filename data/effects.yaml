@@ -1,6 +1,6 @@
-snowfall: false
+snowfall: true
 fireworks: false
 blur: true
 rainfall: false
-sunrays: true
+sunrays: false
 grid: false

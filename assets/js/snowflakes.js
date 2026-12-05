@@ -1,11 +1,17 @@
 import Snowflakes from "magic-snowflakes";
 
+const flakeColor = (isDark) => (isDark ? "#ffffff" : "#8fa9bf");
+
+const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 const sv = new Snowflakes({
-  color: "#ffffff",
+  color: flakeColor(darkMode.matches),
+  count: 100,
 });
 
-const syncSnowflakes = (mq) => {
-  if (mq.matches) {
+const syncSnowflakes = () => {
+  if (reducedMotion.matches) {
     sv.stop();
     sv.hide();
   } else {
@@ -14,7 +20,11 @@ const syncSnowflakes = (mq) => {
   }
 };
 
-const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+const syncFlakeColor = () => {
+  sv.setParams({ color: flakeColor(darkMode.matches) });
+};
 
-syncSnowflakes(mq);
-mq.addEventListener("change", () => syncSnowflakes(mq));
+darkMode.addEventListener("change", syncFlakeColor);
+reducedMotion.addEventListener("change", syncSnowflakes);
+
+syncSnowflakes();
