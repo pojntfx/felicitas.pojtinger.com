@@ -16,4 +16,5 @@
   type: tangled
   api: https://api.tangled.org/
   cdn: https://tangled.org/
+  icon: /img/tangled.svg
   name: Tangled

@@ -17,6 +17,9 @@ github:
   enabled: true
   username: pojntfx
   projects: true
+tangled:
+  enabled: true
+  username: felicitas.pojtinger.com
 bluesky:
   enabled: false
   username: felicitas.pojtinger.com

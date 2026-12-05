@@ -8,7 +8,7 @@
       target="_blank"
     >
       <img
-        class="lastcommit__forge__icon pf-v6-u-p-md pf-v6-x-octocat pf-v6-u-display-none pf-v6-u-display-flex-on-md pf-v6-u-px-md"
+        class="lastcommit__forge__icon pf-v6-u-p-md pf-v6-x-forge-icon pf-v6-u-display-none pf-v6-u-display-flex-on-md pf-v6-u-px-md"
       />
     </a>
     <div
@@ -78,7 +78,7 @@ const base = "{{ .BaseURL }}";
 const container = document.querySelector("#{{ .ID }}");
 
 const lastCommit = await (
-  await fetch(`${base}api/forges?username={{ .Username }}`)
+  await fetch(`${base}api/forges?username={{ .Username }}&tangledUsername={{ .TangledUsername }}`)
 ).json();
 
 // Forge icon and name

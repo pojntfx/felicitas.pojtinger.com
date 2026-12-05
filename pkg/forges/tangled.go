@@ -28,6 +28,17 @@ type tangledClient struct {
 	dir    identity.Directory
 }
 
+type TangledActivity struct {
+	UserName           string
+	UserFollowerCount  int
+	UserURL            string
+	LastCommitTime     string
+	LastCommitRepoName string
+	LastCommitRepoURL  string
+	LastCommitMessage  string
+	LastCommitURL      string
+}
+
 func newTangled(ctx context.Context, api, cdn string) *tangledClient {
 	return &tangledClient{
 		ctx:    ctx,
@@ -35,6 +46,10 @@ func newTangled(ctx context.Context, api, cdn string) *tangledClient {
 		client: newTangledAPIClient(api),
 		dir:    identity.DefaultDirectory(),
 	}
+}
+
+func FetchTangledActivity(ctx context.Context, api, cdn, handle string) (*TangledActivity, error) {
+	return newTangled(ctx, api, cdn).activity(handle)
 }
 
 func newTangledAPIClient(host string) *atclient.APIClient {
@@ -180,6 +195,119 @@ func (t *tangledClient) project(handle, name string, input InputProject, forge F
 		ForgeDomain: forge.Domain,
 		ForgeIcon:   forge.Icon,
 		ForgeName:   forge.Name,
+	}, nil
+}
+
+func (t *tangledClient) activity(handle string) (*TangledActivity, error) {
+	owner, err := t.resolveHandle(handle)
+	if err != nil {
+		return nil, err
+	}
+
+	repos, err := org_tangled.RepoListRepos(t.ctx, t.client, "", 50, 0, "", string(owner))
+	if err != nil {
+		return nil, fmt.Errorf("failed to list Tangled repositories: %w", err)
+	}
+
+	followers, err := org_tangled.GraphCountFollows(t.ctx, t.client, string(owner))
+	if err != nil {
+		return nil, fmt.Errorf("failed to count Tangled followers: %w", err)
+	}
+
+	var (
+		latestTime    time.Time
+		latestName    string
+		latestHash    string
+		latestMessage string
+	)
+
+	for _, item := range repos.Items {
+		if item.Value == nil {
+			return nil, fmt.Errorf("missing manifest for Tangled repository: %s", item.Uri)
+		}
+
+		manifest, ok := item.Value.Val.(*org_tangled.RepoManifest)
+		if !ok || manifest.Declaration == nil {
+			return nil, fmt.Errorf("invalid manifest for Tangled repository: %s", item.Uri)
+		}
+
+		name := manifest.Declaration.Name
+
+		uri, err := syntax.ParseATURI(item.Uri)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse Tangled repository URI: %w", err)
+		}
+
+		project, err := org_tangled.RepoGetRepoByName(t.ctx, t.client, name, string(owner))
+		if err != nil {
+			return nil, fmt.Errorf("failed to get Tangled repository %s: %w", name, err)
+		}
+
+		if project.Knot == nil {
+			return nil, fmt.Errorf("missing knot for Tangled repository: %s", name)
+		}
+
+		knot := newTangledAPIClient(tangledKnotURL(*project.Knot))
+
+		branches, err := org_tangled.GitListBranches(t.ctx, knot, "", 0, string(uri.Authority()))
+		if err != nil {
+			return nil, fmt.Errorf("failed to list Tangled branches: %w", err)
+		}
+
+		if branches.DefaultBranch == nil {
+			return nil, fmt.Errorf("missing default branch for Tangled repository: %s", name)
+		}
+
+		commit, err := org_tangled.GitGetBranch(t.ctx, knot, *branches.DefaultBranch, string(uri.Authority()))
+		if err != nil {
+			return nil, fmt.Errorf("failed to get Tangled branch %s: %w", *branches.DefaultBranch, err)
+		}
+
+		if commit.Author == nil {
+			return nil, fmt.Errorf("missing author for Tangled commit: %s", *branches.DefaultBranch)
+		}
+
+		when, err := time.Parse(time.RFC3339, commit.Author.When)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse Tangled commit date: %w", err)
+		}
+
+		if latestTime.IsZero() || when.After(latestTime) {
+			latestTime = when
+			latestName = name
+			latestHash = commit.Hash
+			latestMessage = commit.Message
+		}
+	}
+
+	if latestTime.IsZero() {
+		return nil, fmt.Errorf("no commits found for Tangled handle: %s", handle)
+	}
+
+	userURL, err := url.JoinPath(t.cdn, handle)
+	if err != nil {
+		return nil, fmt.Errorf("failed to construct user URL: %w", err)
+	}
+
+	repoURL, err := url.JoinPath(t.cdn, handle, latestName)
+	if err != nil {
+		return nil, fmt.Errorf("failed to construct repository URL: %w", err)
+	}
+
+	commitURL, err := url.JoinPath(t.cdn, handle, latestName, "commit", latestHash)
+	if err != nil {
+		return nil, fmt.Errorf("failed to construct commit URL: %w", err)
+	}
+
+	return &TangledActivity{
+		UserName:           handle,
+		UserFollowerCount:  int(followers.Count),
+		UserURL:            userURL,
+		LastCommitTime:     latestTime.Format(time.RFC3339),
+		LastCommitRepoName: latestName,
+		LastCommitRepoURL:  repoURL,
+		LastCommitMessage:  latestMessage,
+		LastCommitURL:      commitURL,
 	}, nil
 }
 

@@ -14,6 +14,7 @@ import (
 	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo"
 	"github.com/google/go-github/v92/github"
 	"github.com/pojntfx/felicitas.pojtinger.com/data"
+	forgepkg "github.com/pojntfx/felicitas.pojtinger.com/pkg/forges"
 	"golang.org/x/oauth2"
 	"gopkg.in/yaml.v3"
 )
@@ -32,6 +33,7 @@ type ForgeType string
 const (
 	ForgeTypeGitHub  ForgeType = "github"
 	ForgeTypeForgejo ForgeType = "forgejo"
+	ForgeTypeTangled ForgeType = "tangled"
 )
 
 type ForgeConfig struct {
@@ -69,6 +71,11 @@ func ForgesHandler(w http.ResponseWriter, r *http.Request, forgesYAML []byte, to
 		panic("missing username query parameter")
 	}
 
+	tangledUsername := r.URL.Query().Get("tangledUsername")
+	if tangledUsername == "" {
+		tangledUsername = username
+	}
+
 	var forgesList []ForgeConfig
 	if err := yaml.Unmarshal(forgesYAML, &forgesList); err != nil {
 		panic(err)
@@ -87,6 +94,8 @@ func ForgesHandler(w http.ResponseWriter, r *http.Request, forgesYAML []byte, to
 			output, err = fetchGitHubActivity(r, forge, username, token)
 		case ForgeTypeForgejo:
 			output, err = fetchForgejoActivity(r, forge, username, token)
+		case ForgeTypeTangled:
+			output, err = fetchTangledActivity(r, forge, tangledUsername)
 		}
 
 		if err != nil {
@@ -281,4 +290,22 @@ func fetchForgejoActivity(r *http.Request, forge ForgeConfig, username string, t
 	}
 
 	return output, nil
+}
+
+func fetchTangledActivity(r *http.Request, forge ForgeConfig, username string) (Output, error) {
+	activity, err := forgepkg.FetchTangledActivity(r.Context(), forge.API, forge.CDN, username)
+	if err != nil {
+		return Output{}, err
+	}
+
+	return Output{
+		UserName:           activity.UserName,
+		UserFollowerCount:  activity.UserFollowerCount,
+		UserURL:            activity.UserURL,
+		LastCommitTime:     activity.LastCommitTime,
+		LastCommitRepoName: activity.LastCommitRepoName,
+		LastCommitRepoURL:  activity.LastCommitRepoURL,
+		LastCommitMessage:  activity.LastCommitMessage,
+		LastCommitURL:      activity.LastCommitURL,
+	}, nil
 }

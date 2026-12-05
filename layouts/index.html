@@ -124,7 +124,7 @@
 
     {{ if .Site.Data.integrations.github.enabled }}
       <section class="pf-v6-x-commitwrapper pf-v6-u-mb-md" id="commit">
-        {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" .Site.Data.integrations.github.username "BaseURL" .Site.BaseURL ) }}
+        {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" .Site.Data.integrations.github.username "TangledUsername" .Site.Data.integrations.tangled.username "BaseURL" .Site.BaseURL ) }}
       </section>
     {{ end }}
 

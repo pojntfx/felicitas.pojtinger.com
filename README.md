@@ -14,7 +14,7 @@ It provides the following information:
 
 - Personal details (name, profession, pronouns)
 - Social media details (Bluesky/Twitter (through [nitter](https://nitter.net/))/Instagram/Mastodon, Discord/Matrix/Signal, phone/mail)
-- Latest GitHub commit
+- Latest commit from GitHub, Forgejo/Codeberg or Tangled
 - Livestream (Twitch & YouTube) status
 - Articles with comments
 - Latest toots & tweets
