@@ -1,9 +1,11 @@
+@use "hugo:vars" as h;
+
 @import "@patternfly/patternfly/sass-utilities/_index.scss";
 
-$pf-v6-global--font-path: "./{{ .Site.BaseURL }}/assets/fonts";
-$fa-font-path: "./{{ .Site.BaseURL }}/assets/fonts/webfonts";
-$pf-v6-global--fonticon-path: "./{{ .Site.BaseURL }}/assets/pficon";
-$pf-v6-global--image-path: "data-url:./{{ .Site.BaseURL }}/assets/images";
+$pf-v6-global--font-path: h.$font-path;
+$fa-font-path: h.$fa-font-path;
+$pf-v6-global--fonticon-path: h.$fonticon-path;
+$pf-v6-global--image-path: h.$image-path;
 
 @import "@patternfly/patternfly/patternfly.scss";
 @import "@patternfly/patternfly/patternfly-addons.scss";
@@ -25,7 +27,7 @@ $pf-v6-global--image-path: "data-url:./{{ .Site.BaseURL }}/assets/images";
 @include faces(
   $weights: 400,
   $display: fallback,
-  $directory: "./{{ .Site.BaseURL }}/assets/fonts/lato"
+  $directory: h.$lato-directory
 );
 
 $bg: "/img/bg.webp";

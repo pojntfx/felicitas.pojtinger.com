@@ -41,11 +41,20 @@
       content="© {{ now.Year }} {{ hugo.Data.site.author }}"
     />
 
+    {{ $vars := dict
+      "font_path" (printf "./%s/assets/fonts" .Site.BaseURL)
+      "fa_font_path" (printf "./%s/assets/fonts/webfonts" .Site.BaseURL)
+      "fonticon_path" (printf "./%s/assets/pficon" .Site.BaseURL)
+      "image_path" (printf "data-url:./%s/assets/images" .Site.BaseURL)
+      "lato_directory" (printf "./%s/assets/fonts/lato" .Site.BaseURL)
+    }}
     {{ $opts := dict
       "transpiler" "dartsass"
       "includePaths" (slice "node_modules")
+      "targetPath" "main.css"
+      "vars" $vars
     }}
-    {{ with resources.Get `scss/main.scss` | resources.ExecuteAsTemplate `main.scss` . | toCSS $opts | minify }}
+    {{ with resources.Get `scss/main.scss` | toCSS $opts | minify }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" />
     {{ end }}
   </head>
