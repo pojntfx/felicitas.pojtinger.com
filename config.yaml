@@ -1,5 +1,5 @@
 baseURL: /
-languageCode: en-us
+locale: en-US
 title: Felicitas Pojtinger
 relativeURLs: true
 ignoreFiles:

@@ -3,17 +3,17 @@
     class="pf-v6-c-page__header pf-v6-c-page__header--index pf-v6-c-page__header--max-width pf-v6-c-page__header--overlay pf-v6-c-page__header--overlay--index pf-v6-x-u-white-space-nowrap pf-v6-x-u-overflow-x-auto"
   >
     <div class="pf-v6-c-page__header__content--max-width">
-      {{ if .Site.Data.integrations.spotify.enabled }}
-        {{ partial "spotifystatus" (dict "ID" "spotifystatus" "Username" .Site.Data.integrations.spotify.username "BaseURL" .Site.BaseURL ) }}
+      {{ if hugo.Data.integrations.spotify.enabled }}
+        {{ partial "spotifystatus" (dict "ID" "spotifystatus" "Username" hugo.Data.integrations.spotify.username "BaseURL" .Site.BaseURL ) }}
       {{ end }}
 
 
       <div
-        class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pl-sm pf-v6-u-mr-lg pf-v6-u-mr-0-on-xl {{ if not .Site.Data.integrations.spotify.enabled }}
+        class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pl-sm pf-v6-u-mr-lg pf-v6-u-mr-0-on-xl {{ if not hugo.Data.integrations.spotify.enabled }}
           pf-v6-u-ml-auto
         {{ end }}"
       >
-        {{ range .Site.Data.links.navbar }}
+        {{ range hugo.Data.links.navbar }}
           <a
             href="{{ .link }}"
             {{ if .newTab }}target="_blank"{{ end }}
@@ -28,15 +28,15 @@
           >
         {{ end }}
 
-        {{ if .Site.Data.integrations.youtube.enabled }}
+        {{ if hugo.Data.integrations.youtube.enabled }}
           <div class="pf-v6-u-ml-md">
-            {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" .Site.Data.integrations.youtube.username "BaseURL" .Site.BaseURL ) }}
+            {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" hugo.Data.integrations.youtube.username "BaseURL" .Site.BaseURL ) }}
           </div>
         {{ end }}
 
-        {{ if .Site.Data.integrations.twitch.enabled }}
+        {{ if hugo.Data.integrations.twitch.enabled }}
           <div class="pf-v6-u-ml-md">
-            {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" .Site.Data.integrations.twitch.username "BaseURL" .Site.BaseURL ) }}
+            {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" hugo.Data.integrations.twitch.username "BaseURL" .Site.BaseURL ) }}
           </div>
         {{ end }}
       </div>
@@ -46,10 +46,10 @@
 
 {{ define "main" }}
   <main
-    class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if .Site.Data.effects.grid }}
+    class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if hugo.Data.effects.grid }}
       pf-v6-c-page__main--with-overlay--grid
-    {{ end }} pf-v6-c-page__main--index pf-v6-x-u-blur  {{ if or .Site.Data.effects.fireworks .Site.Data.effects.snowfall .Site.Data.effects.rainfall .Site.Data.effects.sunrays }}
-      pf-v6-c-page__main--with-effects{{ if not .Site.Data.effects.blur }}
+    {{ end }} pf-v6-c-page__main--index pf-v6-x-u-blur  {{ if or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays }}
+      pf-v6-c-page__main--with-effects{{ if not hugo.Data.effects.blur }}
         pf-v6-c-page__main--with-effects--without-blur
       {{ end }}
     {{ end }}"
@@ -57,7 +57,7 @@
     id="main"
   >
     <div
-      class="pf-v6-l-grid pf-m-gutter pf-v6-u-p-xl pf-v6-u-pt-0 pf-v6-u-pt-xl-on-xl pf-v6-x-person__header {{ if not .Site.Data.integrations.github.enabled }}
+      class="pf-v6-l-grid pf-m-gutter pf-v6-u-p-xl pf-v6-u-pt-0 pf-v6-u-pt-xl-on-xl pf-v6-x-person__header {{ if not hugo.Data.integrations.github.enabled }}
         pf-v6-x-person__header--standalone
       {{ end }}"
     >
@@ -67,12 +67,12 @@
         <h1
           class="pf-v6-u-font-size-xl pf-v6-u-font-weight-bold pf-v6-u-mb-xs pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-x-c-name"
         >
-          {{ .Site.Data.person.name }}
+          {{ hugo.Data.person.name }}
         </h1>
         <p
           class="pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-x-u-text--center"
         >
-          {{ .Site.Data.person.description | safeHTML }}
+          {{ hugo.Data.person.description | safeHTML }}
         </p>
       </div>
 
@@ -86,8 +86,8 @@
             <span class="pf-v6-screen-reader">Loading profile picture</span>
           </div>
           <img
-            src="{{ .Site.Data.person.img }}"
-            alt="Profile picture of {{ .Site.Data.person.name }}"
+            src="{{ hugo.Data.person.img }}"
+            alt="Profile picture of {{ hugo.Data.person.name }}"
             class="pf-v6-c-avatar pf-m-xl pf-v6-c-avatar--main"
           />
         </div>
@@ -96,7 +96,7 @@
           <div class="pf-v6-c-label">
             <div class="pf-v6-c-label__content">
               <span class="pf-v6-c-label__text"
-                >{{ .Site.Data.person.pronouns }}</span
+                >{{ hugo.Data.person.pronouns }}</span
               >
             </div>
           </div>
@@ -107,24 +107,24 @@
         class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg pf-v6-u-mt-lg pf-v6-u-mt-0-on-lg pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center-on-md pf-v6-u-flex-direction-column pf-v6-u-flex-direction-row-on-sm"
       >
         <a
-          href="{{ .Site.Data.links.cta.link }}"
+          href="{{ hugo.Data.links.cta.link }}"
           target="_blank"
           class="pf-v6-c-button pf-m-primary pf-v6-u-mb-md pf-v6-u-mb-0-on-sm pf-v6-u-mr-md-on-sm"
         >
           <span class="pf-v6-c-button__icon pf-m-start">
-            <i class="{{ .Site.Data.links.cta.icon }}" aria-hidden="true"></i>
+            <i class="{{ hugo.Data.links.cta.icon }}" aria-hidden="true"></i>
           </span>
 
-          {{ .Site.Data.links.cta.title }}
+          {{ hugo.Data.links.cta.title }}
         </a>
 
-        {{ partial "contactmenu" (dict "ID" "contact" "Socials" .Site.Data.links.socials ) }}
+        {{ partial "contactmenu" (dict "ID" "contact" "Socials" hugo.Data.links.socials ) }}
       </div>
     </div>
 
-    {{ if .Site.Data.integrations.github.enabled }}
+    {{ if hugo.Data.integrations.github.enabled }}
       <section class="pf-v6-x-commitwrapper pf-v6-u-mb-md" id="commit">
-        {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" .Site.Data.integrations.github.username "TangledUsername" .Site.Data.integrations.tangled.username "BaseURL" .Site.BaseURL ) }}
+        {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" hugo.Data.integrations.github.username "TangledUsername" hugo.Data.integrations.tangled.username "BaseURL" .Site.BaseURL ) }}
       </section>
     {{ end }}
 
@@ -201,18 +201,18 @@
       </div>
       <div class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg">
         <section id="tweets" class="pf-v6-c-section--articles">
-          {{ if .Site.Data.integrations.bluesky.enabled }}
-            {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" .Site.Data.integrations.bluesky.username "Construction" .Site.Data.integrations.bluesky.construction "BaseURL" .Site.BaseURL ) }}
-          {{ else if .Site.Data.integrations.twitter.enabled }}
-            {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" .Site.Data.integrations.twitter.username "Warning" .Site.Data.integrations.twitter.warning "Construction" .Site.Data.integrations.twitter.construction "BaseURL" .Site.BaseURL ) }}
+          {{ if hugo.Data.integrations.bluesky.enabled }}
+            {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" hugo.Data.integrations.bluesky.username "Construction" hugo.Data.integrations.bluesky.construction "BaseURL" .Site.BaseURL ) }}
+          {{ else if hugo.Data.integrations.twitter.enabled }}
+            {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" hugo.Data.integrations.twitter.username "Warning" hugo.Data.integrations.twitter.warning "Construction" hugo.Data.integrations.twitter.construction "BaseURL" .Site.BaseURL ) }}
           {{ else }}
-            {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" .Site.Data.integrations.mastodon.username "Construction" .Site.Data.integrations.mastodon.construction "BaseURL" .Site.BaseURL ) }}
+            {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" hugo.Data.integrations.mastodon.username "Construction" hugo.Data.integrations.mastodon.construction "BaseURL" .Site.BaseURL ) }}
           {{ end }}
         </section>
       </div>
     </div>
 
-    {{ if .Site.Data.integrations.github.projects }}
+    {{ if hugo.Data.integrations.github.projects }}
       <section id="projects">
         <div
           class="pf-v6-c-card pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-u-mt-xl pf-v6-x-u-transparent pf-v6-x-u-borderless pf-v6-x-u-no-shadow"
@@ -229,7 +229,7 @@
             </div>
             <div class="pf-v6-c-card__body pf-v6-u-px-0 pf-v6-u-pb-0">
               <ul>
-                {{ range .Site.Data.projects_gen }}
+                {{ range hugo.Data.projects_gen }}
                   <li>
                     <h3
                       class="pf-v6-u-font-size-xl pf-v6-u-my-md pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding"

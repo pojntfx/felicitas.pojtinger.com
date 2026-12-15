@@ -1,9 +1,9 @@
 {{ define "main" }}
   <main
-    class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if .Site.Data.effects.grid }}
+    class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if hugo.Data.effects.grid }}
       pf-v6-c-page__main--with-overlay--grid
-    {{ end }} pf-v6-x-u-blur pf-v6-x-u-transparent pf-v6-x-u-borderless {{ if or .Site.Data.effects.fireworks .Site.Data.effects.snowfall .Site.Data.effects.rainfall .Site.Data.effects.sunrays }}
-      pf-v6-c-page__main--with-effects{{ if not .Site.Data.effects.blur }}
+    {{ end }} pf-v6-x-u-blur pf-v6-x-u-transparent pf-v6-x-u-borderless {{ if or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays }}
+      pf-v6-c-page__main--with-effects{{ if not hugo.Data.effects.blur }}
         pf-v6-c-page__main--with-effects--without-blur
       {{ end }}
     {{ end }}"
@@ -87,15 +87,15 @@
             <div class="pf-v6-c-card__footer">
               <script
                 src="https://giscus.app/client.js"
-                data-repo="{{ .Site.Data.integrations.giscus.repo }}"
-                data-repo-id="{{ .Site.Data.integrations.giscus.repoID }}"
-                data-category="{{ .Site.Data.integrations.giscus.category }}"
-                data-category-id="{{ .Site.Data.integrations.giscus.categoryID }}"
-                data-mapping="{{ .Site.Data.integrations.giscus.mapping }}"
-                data-reactions-enabled="{{ .Site.Data.integrations.giscus.reactionsEnabled }}"
-                data-emit-metadata="{{ .Site.Data.integrations.giscus.emitMetadata }}"
-                data-theme="{{ .Site.Data.integrations.giscus.theme }}"
-                data-lang="{{ index (split .Site.LanguageCode `-`) 0 }}"
+                data-repo="{{ hugo.Data.integrations.giscus.repo }}"
+                data-repo-id="{{ hugo.Data.integrations.giscus.repoID }}"
+                data-category="{{ hugo.Data.integrations.giscus.category }}"
+                data-category-id="{{ hugo.Data.integrations.giscus.categoryID }}"
+                data-mapping="{{ hugo.Data.integrations.giscus.mapping }}"
+                data-reactions-enabled="{{ hugo.Data.integrations.giscus.reactionsEnabled }}"
+                data-emit-metadata="{{ hugo.Data.integrations.giscus.emitMetadata }}"
+                data-theme="{{ hugo.Data.integrations.giscus.theme }}"
+                data-lang="{{ index (split .Site.Language.Locale `-`) 0 }}"
                 crossorigin="anonymous"
                 async
               ></script>
@@ -109,12 +109,12 @@
         <div
           class="pf-v6-l-grid__item pf-m-12-col pf-m-4-col-on-lg pf-v6-c-grid--tweets"
         >
-          {{ if .Site.Data.integrations.bluesky.enabled }}
-            {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" .Site.Data.integrations.bluesky.username "Construction" .Site.Data.integrations.bluesky.construction "BaseURL" .Site.BaseURL ) }}
-          {{ else if .Site.Data.integrations.twitter.enabled }}
-            {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" .Site.Data.integrations.twitter.username "Warning" .Site.Data.integrations.twitter.warning "Construction" .Site.Data.integrations.twitter.construction "BaseURL" .Site.BaseURL ) }}
+          {{ if hugo.Data.integrations.bluesky.enabled }}
+            {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" hugo.Data.integrations.bluesky.username "Construction" hugo.Data.integrations.bluesky.construction "BaseURL" .Site.BaseURL ) }}
+          {{ else if hugo.Data.integrations.twitter.enabled }}
+            {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" hugo.Data.integrations.twitter.username "Warning" hugo.Data.integrations.twitter.warning "Construction" hugo.Data.integrations.twitter.construction "BaseURL" .Site.BaseURL ) }}
           {{ else }}
-            {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" .Site.Data.integrations.mastodon.username "Construction" .Site.Data.integrations.mastodon.construction "BaseURL" .Site.BaseURL ) }}
+            {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" hugo.Data.integrations.mastodon.username "Construction" hugo.Data.integrations.mastodon.construction "BaseURL" .Site.BaseURL ) }}
           {{ end }}
 
           {{ $related := .Site.RegularPages.Related . | first 5 }}

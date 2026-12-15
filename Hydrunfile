@@ -44,11 +44,20 @@ fi
 
 # Frontend
 if [ "$1" = "pwa" ]; then
-    # Setup repositories
-    echo 'https://dl-cdn.alpinelinux.org/alpine/edge/testing' >>/etc/apk/repositories
+    apk add curl make npm go git
 
-    # Install Hugo and Go
-    apk add curl make hugo dart-sass npm go git
+    # See https://codeberg.org/pojntfx/netteart-com/src/branch/main/.forgejo/workflows/hugo.yaml
+    HUGO_VERSION=0.166.0
+    DART_SASS_VERSION=1.105.0
+
+    curl -sLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+    mkdir -p "${HOME}/.local/hugo"
+    tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+    rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+    curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+    tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+    rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+    export PATH="${HOME}/.local/dart-sass:${HOME}/.local/hugo:${PATH}"
 
     # Generate dependencies
     make depend

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Lang }}">
+<html lang="{{ .Site.Language.Locale }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,12 +13,12 @@
       {{ end }}
     </title>
 
-    {{ range .Site.Data.links.me }}
+    {{ range hugo.Data.links.me }}
       <link rel="me" href="{{ . }}" />
     {{ end }}
 
 
-    <link rel="icon" href="{{ .Site.Data.person.img }}" />
+    <link rel="icon" href="{{ hugo.Data.person.img }}" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -26,19 +26,19 @@
       href="{{ "articles/index.xml" | relURL }}"
     />
 
-    <meta name="author" content="{{ .Site.Data.site.author }}" />
+    <meta name="author" content="{{ hugo.Data.site.author }}" />
     <meta
       name="fediverse:creator"
-      content="{{ .Site.Data.integrations.mastodon.username }}"
+      content="{{ hugo.Data.integrations.mastodon.username }}"
     />
-    <meta name="description" content="{{ .Site.Data.site.description }}" />
+    <meta name="description" content="{{ hugo.Data.site.description }}" />
     <meta
       name="keywords"
-      content="{{ delimit .Site.Data.site.keywords `, ` }}"
+      content="{{ delimit hugo.Data.site.keywords `, ` }}"
     />
     <meta
       name="copyright"
-      content="© {{ now.Year }} {{ .Site.Data.site.author }}"
+      content="© {{ now.Year }} {{ hugo.Data.site.author }}"
     />
 
     {{ $opts := dict
@@ -50,7 +50,7 @@
     {{ end }}
   </head>
   <body>
-    {{ if .Site.Data.effects.fireworks }}
+    {{ if hugo.Data.effects.fireworks }}
       {{ $built := resources.Get "js/fireworks.js" | js.Build (dict "minify" true "target" "es2015") | fingerprint }}
       <script src="{{ $built.Permalink }}"></script>
 
@@ -58,16 +58,16 @@
         style="width: 100%; height: 100%; position: fixed;"
         class="fireworks"
       ></fireworks-js>
-    {{ else if .Site.Data.effects.snowfall }}
+    {{ else if hugo.Data.effects.snowfall }}
       <div class="fireworks"></div>
     {{ end }}
 
-    {{ if .Site.Data.effects.snowfall }}
+    {{ if hugo.Data.effects.snowfall }}
       {{ $built := resources.Get "js/snowflakes.js" | js.Build (dict "minify" true "target" "es2015") | fingerprint }}
       <script src="{{ $built.Permalink }}"></script>
     {{ end }}
 
-    {{ if .Site.Data.effects.rainfall }}
+    {{ if hugo.Data.effects.rainfall }}
       <div class="rainfall">
         <div class="rainfall__borders">
           {{ range (seq 100) }}
@@ -83,7 +83,7 @@
       </div>
     {{ end }}
 
-    {{ if .Site.Data.effects.sunrays }}
+    {{ if hugo.Data.effects.sunrays }}
       <div class="sunrays">
         <div class="sunrays__sun">
           <div class="sunrays__sun__ray__box">
@@ -160,13 +160,13 @@
               href="{{ .Site.BaseURL }}"
             >
               <img
-                src="{{ .Site.Data.person.img }}"
-                alt="Profile picture of {{ .Site.Data.person.name }}"
+                src="{{ hugo.Data.person.img }}"
+                alt="Profile picture of {{ hugo.Data.person.name }}"
                 class="pf-v6-c-avatar pf-v6-u-mr-md pf-v6-c-avatar--navbar"
               />
               <div>
                 <h2 class="pf-v6-u-font-size-sm pf-v6-x-u-text-shadow-sm">
-                  {{ .Site.Data.person.name }}
+                  {{ hugo.Data.person.name }}
                 </h2>
                 <h1
                   class="pf-v6-u-font-size-md pf-v6-u-font-weight-bold pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow-sm"
@@ -179,7 +179,7 @@
             <div
               class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pr-2xl pf-v6-u-pr-0-on-xl"
             >
-              {{ range .Site.Data.links.navbar }}
+              {{ range hugo.Data.links.navbar }}
                 <a
                   href="{{ .link }}"
                   {{ if .newTab }}target="_blank"{{ end }}
@@ -192,15 +192,15 @@
                 >
               {{ end }}
 
-              {{ if .Site.Data.integrations.youtube.enabled }}
+              {{ if hugo.Data.integrations.youtube.enabled }}
                 <div class="pf-v6-u-ml-md">
-                  {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" .Site.Data.integrations.youtube.username "BaseURL" .Site.BaseURL ) }}
+                  {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" hugo.Data.integrations.youtube.username "BaseURL" .Site.BaseURL ) }}
                 </div>
               {{ end }}
 
-              {{ if .Site.Data.integrations.twitch.enabled }}
+              {{ if hugo.Data.integrations.twitch.enabled }}
                 <div class="pf-v6-u-ml-md">
-                  {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" .Site.Data.integrations.twitch.username "BaseURL" .Site.BaseURL ) }}
+                  {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" hugo.Data.integrations.twitch.username "BaseURL" .Site.BaseURL ) }}
                 </div>
               {{ end }}
             </div>
@@ -210,10 +210,10 @@
 
       {{ block "main" . }}
         <main
-          class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if .Site.Data.effects.grid }}
+          class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if hugo.Data.effects.grid }}
             pf-v6-c-page__main--with-overlay--grid
-          {{ end }} pf-v6-x-u-blur {{ if or .Site.Data.effects.fireworks .Site.Data.effects.snowfall .Site.Data.effects.rainfall .Site.Data.effects.sunrays }}
-            pf-v6-c-page__main--with-effects{{ if not .Site.Data.effects.blur }}
+          {{ end }} pf-v6-x-u-blur {{ if or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays }}
+            pf-v6-c-page__main--with-effects{{ if not hugo.Data.effects.blur }}
               pf-v6-c-page__main--with-effects--without-blur
             {{ end }}
           {{ end }}"
