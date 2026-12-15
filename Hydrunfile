@@ -44,7 +44,8 @@ fi
 
 # Frontend
 if [ "$1" = "pwa" ]; then
-    apk add curl make npm go git
+    apt update
+    apt install -y curl make npm git
 
     # See https://codeberg.org/pojntfx/netteart-com/src/branch/main/.forgejo/workflows/hugo.yaml
     HUGO_VERSION=0.166.0
