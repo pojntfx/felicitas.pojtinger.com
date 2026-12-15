@@ -1,0 +1,30 @@
+baseURL: /
+locale: en-US
+title: Felicitas Pojtinger
+relativeURLs: true
+build:
+  noJSConfigInAssets: true
+disableKinds:
+  - taxonomy
+  - term
+caches:
+  images:
+    dir: ":cacheDir/images"
+ignoreFiles:
+  - "data/index\\.go$"
+markup:
+  goldmark:
+    renderer:
+      hardWraps: true
+module:
+  mounts:
+    - source: static
+      target: static
+    - source: node_modules/@patternfly/patternfly/assets/fonts
+      target: static/fonts
+    - source: node_modules/@patternfly/patternfly/assets/pficon
+      target: static/pficon
+    - source: node_modules/@fortawesome/fontawesome-free/webfonts
+      target: static/webfonts
+    - source: node_modules/@fontsource/lato/files
+      target: static/fonts/lato

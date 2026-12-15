@@ -1,11 +1,23 @@
+@use "sass:math" as math;
 @use "hugo:vars" as h;
+
+@use "@fontsource-utils/scss/src/mixins" as fontsource with (
+  $directory: "../fonts/lato"
+);
+@use "@fontsource/lato/scss/metadata" as lato;
+
+@include fontsource.faces(
+  $metadata: lato.$metadata,
+  $weights: 400,
+  $display: fallback
+);
 
 @import "@patternfly/patternfly/sass-utilities/_index.scss";
 
-$pf-v6-global--font-path: h.$font-path;
-$fa-font-path: h.$fa-font-path;
-$pf-v6-global--fonticon-path: h.$fonticon-path;
-$pf-v6-global--image-path: h.$image-path;
+$pf-v6-global--font-path: "../../fonts";
+$fa-font-path: "../../webfonts";
+$pf-v6-global--fonticon-path: "../../pficon";
+$pf-v6-global--image-path: "../../images";
 
 @import "@patternfly/patternfly/patternfly.scss";
 @import "@patternfly/patternfly/patternfly-addons.scss";
@@ -23,14 +35,7 @@ $pf-v6-global--image-path: h.$image-path;
   font-family: "Font Awesome 5 Brands";
 }
 
-@import "@fontsource/lato/scss/mixins.scss";
-@include faces(
-  $weights: 400,
-  $display: fallback,
-  $directory: h.$lato-directory
-);
-
-$bg: "/img/bg.webp";
+$bg: h.$bg-url;
 
 :root {
   --pf-x-base-color: #0066cc;
@@ -765,12 +770,12 @@ $bg: "/img/bg.webp";
 }
 
 @for $i from 1 through 100 {
-  $x: random();
-  $y: random();
+  $x: math.random();
+  $y: math.random();
 
-  $drop-width: 5px + random(11);
-  $drop-stretch: 0.7+ (random() * 0.5);
-  $drop-delay: (random() * 2.5) + 1;
+  $drop-width: 5px + math.random(11);
+  $drop-stretch: 0.7+ (math.random() * 0.5);
+  $drop-delay: (math.random() * 2.5) + 1;
   $drop-height: $drop-width * $drop-stretch;
 
   .rainfall__raindrop:nth-child(#{$i}) {
@@ -779,7 +784,7 @@ $bg: "/img/bg.webp";
 
     width: $drop-width;
     height: $drop-height;
-    background-position: percentage($x) percentage($y);
+    background-position: math.percentage($x) math.percentage($y);
     animation: #{$drop-delay}s rainfall__falling 0.3s ease-in infinite;
   }
 

@@ -41,21 +41,29 @@
       content="© {{ now.Year }} {{ hugo.Data.site.author }}"
     />
 
-    {{ $vars := dict
-      "font_path" (printf "./%s/assets/fonts" .Site.BaseURL)
-      "fa_font_path" (printf "./%s/assets/fonts/webfonts" .Site.BaseURL)
-      "fonticon_path" (printf "./%s/assets/pficon" .Site.BaseURL)
-      "image_path" (printf "data-url:./%s/assets/images" .Site.BaseURL)
-      "lato_directory" (printf "./%s/assets/fonts/lato" .Site.BaseURL)
-    }}
+    {{ $bg := resources.Get "img/bg.webp" }}
+    {{ $bg := $bg.Process "webp" }}
     {{ $opts := dict
       "transpiler" "dartsass"
       "includePaths" (slice "node_modules")
-      "targetPath" "main.css"
-      "vars" $vars
+      "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+      "silenceDeprecations" (slice "if-function")
+      "silenceDependencyDeprecations" true
+      "vars" (dict "bg_url" $bg.RelPermalink)
     }}
-    {{ with resources.Get `scss/main.scss` | toCSS $opts | minify }}
-      <link rel="stylesheet" href="{{ .RelPermalink }}" />
+    {{ with resources.Get "scss/main.scss" | toCSS $opts }}
+      {{ if hugo.IsDevelopment }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" />
+      {{ else }}
+        {{ with . | fingerprint }}
+          <link
+            rel="stylesheet"
+            href="{{ .RelPermalink }}"
+            integrity="{{ .Data.Integrity }}"
+            crossorigin="anonymous"
+          />
+        {{ end }}
+      {{ end }}
     {{ end }}
   </head>
   <body>
