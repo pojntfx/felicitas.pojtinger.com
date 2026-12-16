@@ -84,26 +84,28 @@
                 </main>
               </article>
             </div>
-            <div class="pf-v6-c-card__footer">
-              <script
-                src="https://giscus.app/client.js"
-                data-repo="{{ hugo.Data.integrations.giscus.repo }}"
-                data-repo-id="{{ hugo.Data.integrations.giscus.repoID }}"
-                data-category="{{ hugo.Data.integrations.giscus.category }}"
-                data-category-id="{{ hugo.Data.integrations.giscus.categoryID }}"
-                data-mapping="{{ hugo.Data.integrations.giscus.mapping }}"
-                data-reactions-enabled="{{ hugo.Data.integrations.giscus.reactionsEnabled }}"
-                data-emit-metadata="{{ hugo.Data.integrations.giscus.emitMetadata }}"
-                data-theme="{{ hugo.Data.integrations.giscus.theme }}"
-                data-lang="{{ index (split .Site.Language.Locale `-`) 0 }}"
-                crossorigin="anonymous"
-                async
-              ></script>
-              <noscript
-                >Please enable JavaScript to view the comments powered by
-                giscus.</noscript
-              >
-            </div>
+            {{ if hugo.Data.integrations.giscus.enabled }}
+              <div class="pf-v6-c-card__footer">
+                <script
+                  src="https://giscus.app/client.js"
+                  data-repo="{{ hugo.Data.integrations.giscus.repo }}"
+                  data-repo-id="{{ hugo.Data.integrations.giscus.repoID }}"
+                  data-category="{{ hugo.Data.integrations.giscus.category }}"
+                  data-category-id="{{ hugo.Data.integrations.giscus.categoryID }}"
+                  data-mapping="{{ hugo.Data.integrations.giscus.mapping }}"
+                  data-reactions-enabled="{{ hugo.Data.integrations.giscus.reactionsEnabled }}"
+                  data-emit-metadata="{{ hugo.Data.integrations.giscus.emitMetadata }}"
+                  data-theme="{{ hugo.Data.integrations.giscus.theme }}"
+                  data-lang="{{ index (split .Site.Language.Locale `-`) 0 }}"
+                  crossorigin="anonymous"
+                  async
+                ></script>
+                <noscript
+                  >Please enable JavaScript to view the comments powered by
+                  giscus.</noscript
+                >
+              </div>
+            {{ end }}
           </div>
         </div>
         <div
