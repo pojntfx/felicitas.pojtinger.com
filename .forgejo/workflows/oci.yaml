@@ -1,0 +1,42 @@
+# Based on https://git.vanlug.ca/vanlug/vanlug.ca/src/branch/main/.forgejo/workflows/oci.yaml
+
+name: OCI CI
+
+on:
+  push:
+    branches:
+      - main
+  # We allow manually triggering the workflow, e.g. to quickly patch a known CVE not tracked in code (e.g. in Debian's repos) or to run actions after an initial mirror
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  build:
+    runs-on: codeberg-small
+    env:
+      IMAGE: codeberg.org/pojntfx/felicitas-api
+    steps:
+      - name: Checkout
+        uses: https://code.forgejo.org/actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install Buildah
+        run: |
+          apt-get update -qq
+          apt-get install -y buildah ca-certificates
+      - name: Build Docker image
+        run: |
+          buildah build \
+            --storage-driver=vfs \
+            --isolation=chroot \
+            --tag "${IMAGE}:latest" \
+            .
+      - name: Push Docker image
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          buildah push \
+            --storage-driver=vfs \
+            --creds "pojntfx:${REGISTRY_TOKEN}" \
+            "${IMAGE}:latest"

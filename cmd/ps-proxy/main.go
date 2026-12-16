@@ -23,7 +23,7 @@ func main() {
 	surl := flag.String("surl", "http://localhost:1313/", "URL to proxy all other requests too")
 	scmd := flag.String("scmd", "hugo server -D --baseUrl=/ --appendPort=false", "Command to run before proxying all other requests")
 
-	aurl := flag.String("aurl", "http://localhost:1314/", "URL to proxy request on /api too")
+	aurl := flag.String("aurl", "http://localhost:8080/", "URL to proxy request on /api too")
 	acmd := flag.String("acmd", "go run .", "Command to run before proxying to /api")
 
 	verbose := flag.Bool("verbose", false, "Enable verbose logging")
