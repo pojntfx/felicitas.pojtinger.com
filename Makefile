@@ -10,6 +10,7 @@ DST ?=
 
 # Private variables
 obj = ps-api ps-gen-projects ps-proxy ps-spotify-get-refresh-token
+buildsource = $(if $(filter ps-api,$(subst build-cli/,,$@)),.,./cmd/$(subst build-cli/,,$@))
 sts = ps-pwa
 all: $(addprefix build-cli/,$(obj)) $(addprefix build-pwa/,$(sts))
 
@@ -19,9 +20,9 @@ build: $(addprefix build-cli/,$(obj)) $(addprefix build-pwa/,$(sts))
 # Build binary
 $(addprefix build-cli/,$(obj)):
 ifdef DST
-	go build -o $(DST) ./cmd/$(subst build-cli/,,$@)
+	go build -o $(DST) $(buildsource)
 else
-	go build -o $(OUTPUT_DIR)/$(subst build-cli/,,$@) ./cmd/$(subst build-cli/,,$@)
+	go build -o $(OUTPUT_DIR)/$(subst build-cli/,,$@) $(buildsource)
 endif
 
 # Build frontend

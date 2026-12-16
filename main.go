@@ -10,13 +10,13 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/pojntfx/felicitas.pojtinger.com/api/bluesky"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/forges"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/mastodon"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/spotify"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/twitch"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/twitter"
-	"github.com/pojntfx/felicitas.pojtinger.com/api/youtube"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/bluesky"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/forges"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/mastodon"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/spotify"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/twitch"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/twitter"
+	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/youtube"
 )
 
 func main() {
