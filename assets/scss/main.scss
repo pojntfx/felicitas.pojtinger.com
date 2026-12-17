@@ -1,4 +1,6 @@
 @use "sass:math" as math;
+
+// See https://discourse.gohugo.io/t/initialize-sass-variables-from-hugo-templates/42053#p-137235-the-new-way-2
 @use "hugo:vars" as h;
 
 @use "@fontsource-utils/scss/src/mixins" as fontsource with (
@@ -36,6 +38,12 @@ $pf-v6-global--image-path: "../../images";
 }
 
 $bg: h.$bg-url;
+
+// On some platforms (e.g. Safari on macOS 26+) this is used instead of `theme-color`
+// See https://grooovinger.com/notes/2026-02-27-safari-26-header-background
+html {
+  background-color: var(--pf-t--global--background--color--secondary--default);
+}
 
 :root {
   --pf-x-base-color: #0066cc;

@@ -1,4 +1,5 @@
-<div
+<footer
+  id="footer"
   class="pf-v6-c-page__main-body pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-u-py-lg"
 >
   <div
@@ -11,7 +12,7 @@
         rel="noopener"
         class="pf-v6-x-m-no-highlight--dark pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-x-m-no-decoration"
         >© {{ now.Year }} {{ hugo.Data.site.author }} and contributors
-        (AGPL-3.0)</a
+        ({{ hugo.Data.site.license }})</a
       >
     </div>
     <div class="pf-v6-l-flex__item">
@@ -62,4 +63,4 @@
       >
     </div>
   </div>
-</div>
+</footer>
