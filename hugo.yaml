@@ -18,6 +18,7 @@ markup:
       hardWraps: true
 module:
   mounts:
+    # Custom mounts
     - source: static
       target: static
     - source: node_modules/@patternfly/patternfly/assets/fonts
@@ -28,3 +29,95 @@ module:
       target: static/webfonts
     - source: node_modules/@fontsource/lato/files
       target: static/fonts/lato
+    # Default mounts (see https://gohugo.io/configuration/module/#default-mounts)
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: content
+      target: content
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: data
+      target: data
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: layouts
+      target: layouts
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: i18n
+      target: i18n
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: archetypes
+      target: archetypes
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: assets
+      target: assets
+    - disableWatch: false
+      files: null
+      sites:
+        complements:
+          languages: null
+          roles: null
+          versions: null
+        matrix:
+          languages: null
+          roles: null
+          versions: null
+      source: static
+      target: static
