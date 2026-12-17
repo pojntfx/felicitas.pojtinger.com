@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   # We allow manually triggering the workflow, e.g. to quickly patch a known CVE not tracked in code (e.g. in Debian's repos) or to run actions after an initial mirror
   workflow_dispatch:
   schedule:
@@ -14,8 +16,6 @@ on:
 jobs:
   build:
     runs-on: codeberg-small
-    env:
-      IMAGE: codeberg.org/pojntfx/felicitas-api
     steps:
       - name: Checkout
         uses: https://code.forgejo.org/actions/checkout@v7
@@ -25,18 +25,38 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y buildah ca-certificates
+      # See https://github.com/docker/metadata-action#latest-tag
+      - name: Extract Docker image metadata
+        id: meta
+        uses: https://github.com/docker/metadata-action@v6
+        with:
+          images: codeberg.org/pojntfx/felicitas-api
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=schedule
+            type=raw,value=latest,enable={{is_default_branch}}
       - name: Build Docker image
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
         run: |
+          tag_args=
+          for tag in $TAGS; do
+            tag_args="$tag_args --tag=$tag"
+          done
           buildah build \
             --storage-driver=vfs \
             --isolation=chroot \
-            --tag "${IMAGE}:latest" \
+            $tag_args \
             .
       - name: Push Docker image
         env:
+          TAGS: ${{ steps.meta.outputs.tags }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
-          buildah push \
-            --storage-driver=vfs \
-            --creds "pojntfx:${REGISTRY_TOKEN}" \
-            "${IMAGE}:latest"
+          for tag in $TAGS; do
+            buildah push \
+              --storage-driver=vfs \
+              --creds "pojntfx:${REGISTRY_TOKEN}" \
+              "$tag"
+          done
