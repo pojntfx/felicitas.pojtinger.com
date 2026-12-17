@@ -82,7 +82,7 @@ ssh -t \
   -o ExitOnForwardFailure=yes \
   -R "$GPG_REMOTE:$GPG_LOCAL" \
   -R "$SSH_REMOTE:$SSH_LOCAL" \
-  -L "[::1]:3080:[::1]:3080" \
+  -L "localhost:3080:localhost:3080" \
   pojntfx@vsock/3 \
   "export SSH_AUTH_SOCK='$SSH_REMOTE'; exec bash -l"
 ```
