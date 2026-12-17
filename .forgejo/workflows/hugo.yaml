@@ -1,0 +1,60 @@
+# Based on https://codeberg.org/pojntfx/netteart-com/src/branch/main/.forgejo/workflows/hugo.yaml
+# and https://codeberg.org/steiger/hugo-on-codeberg-pages-documentation#4-set-up-forgejo-action
+# and https://github.com/vanlug/vanlug.github.io/blob/main/.github/workflows/hugo.yaml.
+# Also see https://git.vanlug.ca/vanlug/vanlug.ca/src/branch/main/.forgejo/workflows/hugo.yaml.
+
+name: Hugo CI
+
+on:
+  push:
+    branches:
+      - main
+  # We allow manually triggering the workflow, e.g. to quickly patch a known CVE not tracked in code (e.g. in Debian's repos) or to run actions after an initial mirror
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: codeberg-small
+    env:
+      DART_SASS_VERSION: 1.105.0 # TODO: Bump this version once SCSS import resolution is fixed in Hugo/Dart Sass
+      HUGO_VERSION: 0.166.0 # TODO: Bump this version once SCSS import resolution is fixed in Hugo/Dart Sass
+      NODE_VERSION: 26.12.1
+    steps:
+      - name: Checkout
+        uses: https://code.forgejo.org/actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: https://code.forgejo.org/actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Dart Sass
+        run: |
+          mkdir -p "${HOME}/.local"
+          curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${HOME}/.local/dart-sass" >> "${FORGEJO_PATH}"
+      - name: Install Hugo
+        run: |
+          curl -sLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${HOME}/.local/hugo"
+          tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HOME}/.local/hugo" >> "${FORGEJO_PATH}"
+      - name: Install Node.js dependencies
+        run: |
+          npm ci
+      - name: Build the site
+        run: |
+          hugo build \
+            --gc \
+            --minify \
+            --baseURL "https://felicitas.pojtinger.com/"
+      - name: Deploy to Forgejo Pages at felicitas.pojtinger.com
+        uses: https://code.forgejo.org/actions/git-pages@v2
+        with:
+          site: https://felicitas.pojtinger.com/
+          server: codeberg.page
+          token: ${{ forge.token }}
+          source: public/
