@@ -1,4 +1,4 @@
-<div class="pf-v6-c-dropdown pf-m-expanded">
+<div class="pf-v6-c-dropdown pf-m-expanded" data-contact-menu>
   <button
     class="pf-v6-c-menu-toggle pf-v6-x-u-text-shadow-sm"
     id="{{ .ID }}-expanded-button"
@@ -49,25 +49,4 @@
   </div>
 </div>
 
-<noscript>Please enable JavaScript to view the contact menu.</noscript
-><script type="module">
-const expandedButton = document.getElementById("{{ .ID }}-expanded-button");
-const dropdownMenu = document.getElementById("{{ .ID }}-dropdown-menu");
-
-window.addEventListener("click", () => {
-  expandedButton.ariaExpanded = "false";
-  dropdownMenu.hidden = true;
-});
-
-expandedButton.addEventListener("click", (e) => {
-  e.stopPropagation();
-
-  if (expandedButton.ariaExpanded === "false") {
-    expandedButton.ariaExpanded = "true";
-  } else {
-    expandedButton.ariaExpanded = "false";
-  }
-
-  dropdownMenu.hidden = !dropdownMenu.hidden;
-});
-</script>
+<noscript>Please enable JavaScript to view the contact menu.</noscript>

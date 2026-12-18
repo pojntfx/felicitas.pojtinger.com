@@ -1,45 +1,27 @@
-<a
-  id="{{ .ID }}"
-  target="_blank"
-  class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-c-page__header-brand-link--no-decoration pf-v6-x-u-hoverable-parent spotifystatus pf-v6-u-p-sm pf-v6-u-ml-lg pf-v6-u-ml-0-on-xl"
->
-  <img
-    src="/img/spotify.svg"
-    alt="Spotify logo"
-    class="pf-v6-c-avatar pf-v6-u-mr-sm pf-v6-c-avatar--navbar pf-v6-x-spotify"
-  />
+<spotify-status api="{{ partial "api-base" . }}" username="{{ .Username }}">
+  <a
+    id="{{ .ID }}"
+    target="_blank"
+    class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-c-page__header-brand-link--no-decoration pf-v6-x-u-hoverable-parent spotifystatus pf-v6-u-p-sm pf-v6-u-ml-lg pf-v6-u-ml-0-on-xl"
+  >
+    <img
+      src="/img/spotify.svg"
+      alt="Spotify logo"
+      class="pf-v6-c-avatar pf-v6-u-mr-sm pf-v6-c-avatar--navbar pf-v6-x-spotify"
+    />
 
-  <div>
-    <div
-      class="pf-v6-u-font-size-xs pf-v6-x-u-text--freestanding spotifystatus__preamble"
-    >
-      I'm currently listening to ...
+    <div>
+      <div
+        class="pf-v6-u-font-size-xs pf-v6-x-u-text--freestanding spotifystatus__preamble"
+      >
+        I'm currently listening to ...
+      </div>
+
+      <div
+        class="pf-v6-u-font-size-sm pf-v6-u-font-weight-bold pf-v6-x-u-navbar__title pf-v6-x-u-text--freestanding spotifystatus__name"
+      ></div>
     </div>
+  </a>
+</spotify-status>
 
-    <div
-      class="pf-v6-u-font-size-sm pf-v6-u-font-weight-bold pf-v6-x-u-navbar__title pf-v6-x-u-text--freestanding spotifystatus__name"
-    ></div>
-  </div>
-</a>
-
-<noscript>Please enable JavaScript to view the Spotify status.</noscript
-><script type="module">
-  const api = "{{ partial "api-base" . }}"
-  const username = "{{ .Username }}";
-
-  const spotifyStatus = await (
-    await fetch(`${api}/spotify`)
-  ).json();
-
-  if (spotifyStatus.song == "") {
-   document.querySelector("#{{ .ID }} .spotifystatus__preamble").innerText = "I'm not currently listening to anything ...";
-   document.querySelector("#{{ .ID }} .spotifystatus__name").innerText = "Spotify";
-    document.querySelector("#{{ .ID }}").href =
-    "https://open.spotify.com/user/" + username;
-  } else {
-   document.querySelector("#{{ .ID }} .spotifystatus__name").innerText =
-     spotifyStatus.song + " - " + spotifyStatus.artist;
-   document.querySelector("#{{ .ID }}").href =
-    spotifyStatus.link;
-  }
-</script>
+<noscript>Please enable JavaScript to view the Spotify status.</noscript>

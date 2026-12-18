@@ -1,6 +1,9 @@
-<div
-  class="pf-v6-c-card pf-v6-c-card--full-width pf-v6-c-card--transparent"
+<twitter-feed
   id="{{ .ID }}"
+  api="{{ partial "api-base" . }}"
+  username="{{ .Username }}"
+  {{ if .Construction }}construction{{ end }}
+  class="pf-v6-c-card pf-v6-c-card--full-width pf-v6-c-card--transparent"
 >
   <div
     class="pf-v6-c-card__title pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center pf-v6-u-py-xl"
@@ -84,76 +87,6 @@
       >
     {{ end }}
   </div>
-</div>
+</twitter-feed>
 
-<noscript>Please enable JavaScript to view the Twitter feed.</noscript
-><script type="module">
-  const api = "{{ partial "api-base" . }}";
-  const username = "{{ .Username }}";
-
-  const twitterFeed = await(
-    await fetch(`${api}/twitter?username=${username}`)
-  ).json();
-
-  // User
-  document.querySelectorAll("#{{ .ID }} .twitterfeed__user__url").forEach(el => {
-    el.href = twitterFeed.userURL;
-  })
-
-  // Tweets
-  twitterFeed.tweets.map((tweet) => {
-    const root = document.createElement("li")
-
-    const card = document.createElement("a");
-    card.classList.add("pf-v6-c-card", "pf-m-plain", "pf-m-clickable")
-    card.target = "_blank";
-    card.href = tweet.url;
-    card.classList.add("pf-v6-u-color-100", "pf-v6-display-flex", "pf-v6-u-flex-direction-column", "pf-m-align-items-flex-start", "pf-v6-c-card__body", "pf-v6-u-p-md", "pf-v6-x-m-no-decoration")
-
-    const header = document.createElement("div")
-    header.classList.add("pf-v6-u-mb-sm", "pf-v6-l-flex", "pf-m-align-items-center")
-
-    const userPic = document.createElement("img");
-    userPic.src = twitterFeed.userProfilePictureURL;
-    userPic.alt = `Profile picture of ${twitterFeed.userDisplayName}`;
-    userPic.classList.add("pf-v6-c-avatar", "pf-v6-x-c-avatar--social", "pf-v6-u-mr-sm")
-    header.appendChild(userPic);
-
-    const usernames = document.createElement("div")
-    usernames.classList.add("pf-v6-u-display-flex", "pf-v6-u-flex-direction-column")
-
-    const userDisplayName = document.createElement("span");
-    userDisplayName.innerText = twitterFeed.userDisplayName;
-    userDisplayName.classList.add("pf-v6-x-c-avatar--social__suffix--end")
-    usernames.appendChild(userDisplayName);
-
-    const tweetTimestamp = document.createElement("span");
-    tweetTimestamp.innerText = new Date(tweet.timestamp).toLocaleString();
-    tweetTimestamp.classList.add("pf-v6-u-color-200", "pf-v6-x-c-avatar--social__suffix--end")
-    usernames.appendChild(tweetTimestamp);
-
-    const userName = document.createElement("span");
-    userName.innerText = " @"+twitterFeed.username;
-    userName.classList.add("pf-v6-u-color-200")
-    usernames.appendChild(userName);
-
-    header.appendChild(usernames);
-
-    card.appendChild(header)
-
-    const content = document.createElement("div")
-    content.classList.add("pf-v6-u-w-100")
-
-    const tweetBody = document.createElement("div");
-    tweetBody.innerHTML = tweet.body;
-    tweetBody.classList.add("pf-v6-u-py-sm", "pf-v6-x-u-overflow-x-auto", "twitterfeed__tweets__content")
-
-    content.appendChild(tweetBody);
-
-    card.appendChild(content);
-
-    root.append(card);
-
-    document.querySelector("#{{ .ID }} .twitterfeed__tweets").appendChild(root);
-  });
-</script>
+<noscript>Please enable JavaScript to view the Twitter feed.</noscript>

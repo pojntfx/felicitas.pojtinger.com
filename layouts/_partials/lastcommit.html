@@ -1,6 +1,9 @@
-<div
-  class="pf-v6-c-card pf-v6-c-card--overlay pf-v6-c-card--lastcommit pf-v6-u-py-xs pf-v6-u-px-lg pf-v6-u-px-xs-on-md"
+<last-commit
   id="{{ .ID }}"
+  api="{{ partial "api-base" . }}"
+  username="{{ .Username }}"
+  tangled-username="{{ .TangledUsername }}"
+  class="pf-v6-c-card pf-v6-c-card--overlay pf-v6-c-card--lastcommit pf-v6-u-py-xs pf-v6-u-px-lg pf-v6-u-px-xs-on-md"
 >
   <div class="pf-v6-c-card__body pf-v6-u-p-0 pf-v6-u-display-flex">
     <a
@@ -70,81 +73,6 @@
       </div>
     </div>
   </div>
-</div>
+</last-commit>
 
-<noscript>Please enable JavaScript to view the latest commit.</noscript
-><script type="module">
-const api = "{{ partial "api-base" . }}";
-const container = document.querySelector("#{{ .ID }}");
-
-const lastCommit = await (
-  await fetch(`${api}/forges?username={{ .Username }}&tangledUsername={{ .TangledUsername }}`)
-).json();
-
-// Forge icon and name
-const forgeIcon = container.querySelector(".lastcommit__forge__icon");
-forgeIcon.src = lastCommit.forgeIcon;
-forgeIcon.alt = lastCommit.forgeDomain;
-
-container.querySelector(".lastcommit__forge__name").innerText = lastCommit.forgeName;
-
-// User
-container.querySelectorAll(".lastcommit__user__url").forEach(el => {
-  el.href = lastCommit.userURL;
-});
-
-const img = container.querySelector("#lastcommit__user__url__img");
-
-img.alt =
-  lastCommit.username + " with " + lastCommit.userFollowerCount + " followers";
-img.src =
-  "https://img.shields.io/badge/%40" +
-  lastCommit.username +
-  "-" +
-  lastCommit.userFollowerCount +
-  "%20followers-brightgreen?logo=" + lastCommit.forgeShield + "&style=social";
-
-// Commit
-container
-  .querySelectorAll(".lastcommit__commit__url")
-  .forEach((c) => {
-    c.href = lastCommit.lastCommitURL;
-  });
-
-const diff = Math.ceil(
-  (new Date() - new Date(lastCommit.lastCommitTime)) / 36e5
-);
-
-container.querySelector(".lastcommit__commit__time").innerText =
-  diff >= 0 ? diff + " hour" + (diff == 1 ? "" : "s") + " ago" : "just now";
-
-const firstLine = lastCommit.lastCommitMessage.split('\n')[0];
-container.querySelector(".lastcommit__commit__message").innerText =
-  firstLine.length > 80 ? `${firstLine.substring(0, 77)}…` : firstLine;
-
-// Repo
-container.querySelector(".lastcommit__repo__url").href =
-  lastCommit.lastCommitURL;
-
-container.querySelector(".lastcommit__repo__name").innerText =
-  lastCommit.lastCommitRepoName.length > 24 ? `${lastCommit.lastCommitRepoName.substring(0, 19)} …` : lastCommit.lastCommitRepoName;
-
-// Styling patches
-container.querySelectorAll(".lastcommit__skeleton").forEach(el => {
-  el.classList.remove("pf-v6-u-display-inline-block", "pf-v6-u-display-flex-on-md");
-  el.classList.add("pf-v6-u-display-none");
-});
-container.querySelectorAll(".lastcommit__content").forEach(el => {
-  el.classList.remove("pf-v6-u-display-none");
-  el.classList.add("pf-v6-u-display-inline");
-});
-container.querySelector(".lastcommit__user__url.lastcommit__content").classList.remove("pf-v6-u-display-inline");
-container.querySelector(".lastcommit__user__url.lastcommit__content").classList.add("pf-v6-u-display-flex");
-
-const actionsItems = container.querySelectorAll(".pf-v6-c-code-block__actions-item");
-actionsItems[0].classList.add("pf-v6-u-py-sm");
-actionsItems[1].classList.add("pf-v6-u-pb-sm", "pf-v6-u-pt-sm-on-lg");
-
-container.querySelector(".pf-v6-c-code-block__header").classList.remove("pf-v6-u-py-sm");
-
-</script>
+<noscript>Please enable JavaScript to view the latest commit.</noscript>
