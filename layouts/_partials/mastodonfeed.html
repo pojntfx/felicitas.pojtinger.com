@@ -109,11 +109,11 @@
 
 <noscript>Please enable JavaScript to view the Mastodon feed.</noscript
 ><script type="module">
-  const base = "{{ .BaseURL }}";
+  const api = "{{ partial "api-base" . }}";
   const username = "{{ .Username }}";
 
   const mastodonFeed = await(
-    await fetch(`${base}api/mastodon?username=${username}`)
+    await fetch(`${api}/mastodon?username=${username}`)
   ).json();
 
   // Badge

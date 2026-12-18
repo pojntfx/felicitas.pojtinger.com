@@ -74,11 +74,11 @@
 
 <noscript>Please enable JavaScript to view the latest commit.</noscript
 ><script type="module">
-const base = "{{ .BaseURL }}";
+const api = "{{ partial "api-base" . }}";
 const container = document.querySelector("#{{ .ID }}");
 
 const lastCommit = await (
-  await fetch(`${base}api/forges?username={{ .Username }}&tangledUsername={{ .TangledUsername }}`)
+  await fetch(`${api}/forges?username={{ .Username }}&tangledUsername={{ .TangledUsername }}`)
 ).json();
 
 // Forge icon and name

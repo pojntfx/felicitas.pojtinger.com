@@ -259,13 +259,13 @@
 
               {{ if hugo.Data.integrations.youtube.enabled }}
                 <div class="pf-v6-u-ml-md">
-                  {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" hugo.Data.integrations.youtube.username "BaseURL" .Site.BaseURL ) }}
+                  {{ partial "streamstatus" (dict "ID" "youtubestatus" "Platform" "youtube" "Username" hugo.Data.integrations.youtube.username ) }}
                 </div>
               {{ end }}
 
               {{ if hugo.Data.integrations.twitch.enabled }}
                 <div class="pf-v6-u-ml-md">
-                  {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" hugo.Data.integrations.twitch.username "BaseURL" .Site.BaseURL ) }}
+                  {{ partial "streamstatus" (dict "ID" "twitchstatus" "Platform" "twitch" "Username" hugo.Data.integrations.twitch.username ) }}
                 </div>
               {{ end }}
             </div>

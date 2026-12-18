@@ -38,3 +38,4 @@ socials:
     unsafe: true
   - title: Mail
     link: mailto:felicitas@pojtinger.com
+api: https://api.felicitas.pojtinger.com/api

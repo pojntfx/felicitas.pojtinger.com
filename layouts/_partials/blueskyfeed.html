@@ -58,11 +58,11 @@
 
 <noscript>Please enable JavaScript to view the Bluesky feed.</noscript
 ><script type="module">
-  const base = "{{ .BaseURL }}";
+  const api = "{{ partial "api-base" . }}";
   const username = "{{ .Username }}";
 
   const blueskyFeed = await(
-    await fetch(`${base}api/bluesky?username=${username}`)
+    await fetch(`${api}/bluesky?username=${username}`)
   ).json();
 
   // Badge

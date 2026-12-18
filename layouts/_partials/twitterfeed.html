@@ -88,11 +88,11 @@
 
 <noscript>Please enable JavaScript to view the Twitter feed.</noscript
 ><script type="module">
-  const base = "{{ .BaseURL }}";
+  const api = "{{ partial "api-base" . }}";
   const username = "{{ .Username }}";
 
   const twitterFeed = await(
-    await fetch(`${base}api/twitter?username=${username}`)
+    await fetch(`${api}/twitter?username=${username}`)
   ).json();
 
   // User

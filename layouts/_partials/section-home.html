@@ -64,7 +64,7 @@
 
 {{ if hugo.Data.integrations.github.enabled }}
   <section class="pf-v6-x-commitwrapper pf-v6-u-mb-md" id="commit">
-    {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" hugo.Data.integrations.github.username "TangledUsername" hugo.Data.integrations.tangled.username "BaseURL" .Site.BaseURL ) }}
+    {{ partial "lastcommit" (dict "ID" "lastcommit" "Username" hugo.Data.integrations.github.username "TangledUsername" hugo.Data.integrations.tangled.username ) }}
   </section>
 {{ end }}
 
@@ -139,11 +139,11 @@
   <div class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg">
     <section id="tweets" class="pf-v6-c-section--articles">
       {{ if hugo.Data.integrations.bluesky.enabled }}
-        {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" hugo.Data.integrations.bluesky.username "Construction" hugo.Data.integrations.bluesky.construction "BaseURL" .Site.BaseURL ) }}
+        {{ partial "blueskyfeed" (dict "ID" "blueskyfeed" "Username" hugo.Data.integrations.bluesky.username "Construction" hugo.Data.integrations.bluesky.construction ) }}
       {{ else if hugo.Data.integrations.twitter.enabled }}
-        {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" hugo.Data.integrations.twitter.username "Warning" hugo.Data.integrations.twitter.warning "Construction" hugo.Data.integrations.twitter.construction "BaseURL" .Site.BaseURL ) }}
+        {{ partial "twitterfeed" (dict "ID" "twitterfeed" "Username" hugo.Data.integrations.twitter.username "Warning" hugo.Data.integrations.twitter.warning "Construction" hugo.Data.integrations.twitter.construction ) }}
       {{ else }}
-        {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" hugo.Data.integrations.mastodon.username "Construction" hugo.Data.integrations.mastodon.construction "BaseURL" .Site.BaseURL ) }}
+        {{ partial "mastodonfeed" (dict "ID" "mastodonfeed" "Username" hugo.Data.integrations.mastodon.username "Construction" hugo.Data.integrations.mastodon.construction ) }}
       {{ end }}
     </section>
   </div>

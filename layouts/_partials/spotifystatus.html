@@ -24,11 +24,11 @@
 
 <noscript>Please enable JavaScript to view the Spotify status.</noscript
 ><script type="module">
-  const base = "{{ .BaseURL }}"
+  const api = "{{ partial "api-base" . }}"
   const username = "{{ .Username }}";
 
   const spotifyStatus = await (
-    await fetch(`${base}api/spotify`)
+    await fetch(`${api}/spotify`)
   ).json();
 
   if (spotifyStatus.song == "") {

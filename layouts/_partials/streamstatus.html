@@ -29,12 +29,12 @@
   {{ if eq .Platform "youtube" }}YouTube{{ else }}Twitch{{ end }}
   status.</noscript
 ><script type="module">
-  const base = "{{ .BaseURL }}"
+  const api = "{{ partial "api-base" . }}"
   const platform = "{{ .Platform }}"
   const username = "{{ .Username }}";
 
   const streamStatus = await (
-    await fetch(`${base}api/${platform}?username=${username}`)
+    await fetch(`${api}/${platform}?username=${username}`)
   ).json();
 
   const truncate = (str, n) =>
