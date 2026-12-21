@@ -1,3 +1,5 @@
+import { proxyImageUrl } from "./image-proxy.js";
+
 const itemTemplate = document.createElement("template");
 itemTemplate.innerHTML = [
   "<li>",
@@ -17,20 +19,24 @@ itemTemplate.innerHTML = [
   "</li>",
 ].join("");
 
-const renderItem = (tweet, feed) => {
+const renderItem = (tweet, feed, api) => {
   const clone = itemTemplate.content.cloneNode(true);
   const $ = (slot) => clone.querySelector(`[data-slot="${slot}"]`);
 
   $("link").href = tweet.url;
 
-  $("avatar").src = feed.userProfilePictureURL;
+  $("avatar").src = proxyImageUrl(feed.userProfilePictureURL, api, "sm");
   $("avatar").alt = `Profile picture of ${feed.userDisplayName}`;
 
   $("display-name").innerText = feed.userDisplayName;
   $("timestamp").innerText = new Date(tweet.timestamp).toLocaleString();
   $("username").innerText = " @" + feed.username;
 
-  $("body").innerHTML = tweet.body;
+  const body = $("body");
+  body.innerHTML = tweet.body;
+  body.querySelectorAll("img").forEach((img) => {
+    img.src = proxyImageUrl(img.src, api, "sm");
+  });
 
   return clone;
 };
@@ -48,13 +54,19 @@ customElements.define(
         await fetch(`${api}/twitter?username=${encodeURIComponent(username)}`)
       ).json();
 
+      this.querySelector(".twitterfeed__user__url > img").src = proxyImageUrl(
+        `https://img.shields.io/twitter/follow/${twitterFeed.username}?label=@${twitterFeed.username}&style=social`,
+        api,
+        "sm",
+      );
+
       this.querySelectorAll(".twitterfeed__user__url").forEach((el) => {
         el.href = twitterFeed.userURL;
       });
 
       twitterFeed.tweets.map((tweet) => {
         this.querySelector(".twitterfeed__tweets").appendChild(
-          renderItem(tweet, twitterFeed),
+          renderItem(tweet, twitterFeed, api),
         );
       });
     }
