@@ -1,0 +1,5 @@
+enabled: true
+color: info
+screenReaderText: "Info:"
+icon: fa-info-circle
+message: 'We have updated our <a href="/tos/felicitas.pojtinger.com/">Terms of Service</a> and <a href="/privacy/felicitas.pojtinger.com/">Privacy Policy</a>.'

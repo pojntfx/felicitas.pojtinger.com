@@ -419,10 +419,12 @@ spotify-status {
 
 .pf-v6-c-page__header--overlay {
   background: transparent;
-  position: fixed;
+  position: sticky;
+  top: 0;
   left: 0;
   right: 0;
   height: 100px;
+  margin-bottom: -100px;
 
   &.pf-v6-c-page__header--overlay--index {
     position: relative;
@@ -913,6 +915,14 @@ a.pf-v6-c-button.pf-m-primary,
 
 .pf-v6-c-page {
   display: block;
+  height: auto;
+  max-height: none;
+  min-height: 100dvh;
+}
+
+.pf-v6-c-banner {
+  position: relative;
+  z-index: 8;
 }
 
 .pf-v6-c-page__main {

@@ -1,0 +1,22 @@
+{{ with hugo.Data.banner }}
+  {{ if .enabled }}
+    <div
+      class="pf-v6-c-banner{{ with .color }}
+        pf-m-{{ . }}
+      {{ end }} pf-v6-u-text-align-center"
+      role="status"
+      style="white-space: normal;"
+    >
+      <span class="pf-v6-screen-reader">{{ .screenReaderText }}</span>
+      <i
+        class="fas {{ with .icon }}
+          {{ . }}
+        {{ else }}
+          fa-info-circle
+        {{ end }} pf-v6-u-mr-sm"
+        aria-hidden="true"
+      ></i>
+      {{- .message | safeHTML -}}
+    </div>
+  {{ end }}
+{{ end }}
