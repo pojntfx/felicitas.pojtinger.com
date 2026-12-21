@@ -26,7 +26,7 @@
         <span class="pf-v6-screen-reader">Loading profile picture</span>
       </div>
       <img
-        src="{{ hugo.Data.person.img }}"
+        src="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=md"
         alt="Profile picture of {{ hugo.Data.person.name }}"
         class="pf-v6-c-avatar pf-m-xl pf-v6-c-avatar--main"
       />
@@ -198,7 +198,7 @@
                                 {{ with .icon }}
                                   <img
                                     alt="Icon"
-                                    src="{{ . }}"
+                                    src="{{ partial "api-base" $ }}/image?url={{ . | urlquery }}&amp;size=sm"
                                     class="pf-v6-x-c-project__icon"
                                   />
                                 {{ end }}
