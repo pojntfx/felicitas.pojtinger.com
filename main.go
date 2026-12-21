@@ -11,6 +11,7 @@ import (
 	"github.com/pojntfx/felicitas.pojtinger.com/data"
 	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/bluesky"
 	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/forges"
+	imageshandler "github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/images"
 	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/mastodon"
 	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/spotify"
 	"github.com/pojntfx/felicitas.pojtinger.com/pkg/handlers/twitch"
@@ -176,6 +177,21 @@ func main() {
 		}()
 
 		spotify.SpotifyStatusHandler(rw, r, spotifyClientID, spotifyClientSecret, spotifyRefreshToken)
+	}))
+
+	// Adapted from https://git.vanlug.ca/vanlug/vanlug.ca/src/branch/main/main.go
+	mux.HandleFunc("/api/image", cors(func(rw http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if err := recover(); err != nil {
+				log.Println("Error occured in image proxy:", err)
+
+				http.Error(rw, "Error occured in image proxy", http.StatusInternalServerError)
+
+				return
+			}
+		}()
+
+		imageshandler.ImageProxyHandler(rw, r)
 	}))
 
 	log.Println("Listening on", laddr)
