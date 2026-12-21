@@ -203,6 +203,10 @@
       </div>
     {{ end }}
 
+    {{ if and hugo.Data.effects.blur (or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays) }}
+      <div class="pf-v6-x-u-effects-blur" aria-hidden="true"></div>
+    {{ end }}
+
 
     <noscript
       >Please enable JavaScript to enable automatic dark theme
