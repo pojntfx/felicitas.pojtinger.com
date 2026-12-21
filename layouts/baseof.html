@@ -225,7 +225,7 @@
               href="{{ .Site.BaseURL }}"
             >
               <img
-                src="{{ hugo.Data.person.img }}"
+                src="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=sm"
                 alt="Profile picture of {{ hugo.Data.person.name }}"
                 class="pf-v6-c-avatar pf-v6-u-mr-md pf-v6-c-avatar--navbar"
               />
