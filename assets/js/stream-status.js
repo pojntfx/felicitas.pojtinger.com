@@ -1,3 +1,5 @@
+import { proxyImageUrl } from "./image-proxy.js";
+
 customElements.define(
   "stream-status",
   class extends HTMLElement {
@@ -18,7 +20,7 @@ customElements.define(
       this.querySelector(".streamstatus__channel__url").href =
         streamStatus.channelURL;
 
-      this.querySelector(".streamstatus__channel__badge").src =
+      const followerBadge =
         "https://img.shields.io/badge/%40" +
         streamStatus.channelName +
         "-" +
@@ -28,6 +30,11 @@ customElements.define(
         "-brightgreen?logo=" +
         platform +
         "&style=social";
+      this.querySelector(".streamstatus__channel__badge").src = proxyImageUrl(
+        followerBadge,
+        api,
+        "sm",
+      );
 
       this.querySelector(".streamstatus__stream_url").href =
         streamStatus.streamURL;
