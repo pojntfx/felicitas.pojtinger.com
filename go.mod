@@ -4,6 +4,7 @@ go 1.27
 
 require (
 	codeberg.org/mvdkleijn/forgejo-sdk/forgejo v1.2.0
+	github.com/anthonynsimon/bild v0.17.1
 	github.com/bluesky-social/indigo v0.0.0-20261204211442-b198a45c3726
 	github.com/google/go-github/v92 v92.0.0
 	github.com/google/licensecheck v0.3.1
@@ -11,6 +12,7 @@ require (
 	github.com/mmcdole/gofeed v1.7.0
 	github.com/nicklaw5/helix/v2 v2.34.0
 	github.com/pojntfx/skytheon v0.0.0-20230427185454-3bd7fbf1799f
+	golang.org/x/image v0.49.0
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.317.0
 	gopkg.in/yaml.v3 v3.0.1
@@ -22,6 +24,7 @@ require (
 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	github.com/42wim/httpsig v1.3.0 // indirect
+	github.com/HugoSmits86/nativewebp v1.3.0 // indirect
 	github.com/RussellLuo/slidingwindow v0.0.0-20200528002341-535bb99d338b // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/carlmjohnson/versioninfo v0.22.5 // indirect
@@ -92,8 +95,8 @@ require (
 	go.uber.org/zap v1.28.0 // indirect
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
