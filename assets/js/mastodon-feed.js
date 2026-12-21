@@ -1,3 +1,5 @@
+import { proxyImageUrl } from "./image-proxy.js";
+
 const itemTemplate = document.createElement("template");
 itemTemplate.innerHTML = [
   "<li>",
@@ -23,20 +25,24 @@ itemTemplate.innerHTML = [
   "</li>",
 ].join("");
 
-const renderItem = (tweet, feed) => {
+const renderItem = (tweet, feed, api) => {
   const clone = itemTemplate.content.cloneNode(true);
   const $ = (slot) => clone.querySelector(`[data-slot="${slot}"]`);
 
   $("link").href = tweet.url;
 
-  $("avatar").src = feed.userProfilePictureURL;
+  $("avatar").src = proxyImageUrl(feed.userProfilePictureURL, api, "sm");
   $("avatar").alt = `Profile picture of ${feed.userDisplayName}`;
 
   $("display-name").innerText = feed.userDisplayName;
   $("username").innerText = " @" + feed.username;
   $("timestamp").innerText = new Date(tweet.timestamp).toLocaleString();
 
-  $("body").innerHTML = tweet.body;
+  const body = $("body");
+  body.innerHTML = tweet.body;
+  body.querySelectorAll("img").forEach((img) => {
+    img.src = proxyImageUrl(img.src, api, "sm");
+  });
 
   const gallery = $("media");
   if (tweet.media.length > 0) {
@@ -53,7 +59,7 @@ const renderItem = (tweet, feed) => {
         attachment.alt = media.altText;
       }
 
-      attachment.src = media.url;
+      attachment.src = proxyImageUrl(media.url, api, "md");
       attachment.classList.add("pf-v6-u-w-100");
 
       el.appendChild(attachment);
@@ -84,12 +90,17 @@ customElements.define(
         await fetch(`${api}/mastodon?username=${encodeURIComponent(username)}`)
       ).json();
 
-      this.querySelector(".twitterfeed__user__url > img").src =
+      const followerBadge =
         "https://img.shields.io/mastodon/follow/" +
         mastodonFeed.userID +
         "?label=@" +
         mastodonFeed.username +
         "&style=social";
+      this.querySelector(".twitterfeed__user__url > img").src = proxyImageUrl(
+        followerBadge,
+        api,
+        "sm",
+      );
 
       this.querySelectorAll(".twitterfeed__user__url").forEach((el) => {
         el.href = mastodonFeed.userURL;
@@ -101,7 +112,7 @@ customElements.define(
 
       mastodonFeed.toots.map((tweet) => {
         this.querySelector(".twitterfeed__tweets").appendChild(
-          renderItem(tweet, mastodonFeed),
+          renderItem(tweet, mastodonFeed, api),
         );
       });
     }
