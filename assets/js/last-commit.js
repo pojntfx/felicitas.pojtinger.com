@@ -1,3 +1,5 @@
+import { proxyImageUrl } from "./image-proxy.js";
+
 customElements.define(
   "last-commit",
   class extends HTMLElement {
@@ -28,7 +30,7 @@ customElements.define(
         " with " +
         lastCommit.userFollowerCount +
         " followers";
-      img.src =
+      const followerBadge =
         "https://img.shields.io/badge/%40" +
         lastCommit.username +
         "-" +
@@ -36,6 +38,7 @@ customElements.define(
         "%20followers-brightgreen?logo=" +
         lastCommit.forgeShield +
         "&style=social";
+      img.src = proxyImageUrl(followerBadge, api, "sm");
 
       this.querySelectorAll(".lastcommit__commit__url").forEach((c) => {
         c.href = lastCommit.lastCommitURL;
