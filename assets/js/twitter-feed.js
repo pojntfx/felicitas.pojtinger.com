@@ -54,8 +54,9 @@ customElements.define(
         await fetch(`${api}/twitter?username=${encodeURIComponent(username)}`)
       ).json();
 
+      const followerBadge = `https://img.shields.io/twitter/follow/${encodeURIComponent(twitterFeed.username)}?label=${encodeURIComponent(`@${twitterFeed.username}`)}&style=social`;
       this.querySelector(".twitterfeed__user__url > img").src = proxyImageUrl(
-        `https://img.shields.io/twitter/follow/${twitterFeed.username}?label=@${twitterFeed.username}&style=social`,
+        followerBadge,
         api,
         "sm",
       );

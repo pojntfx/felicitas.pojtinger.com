@@ -12,7 +12,7 @@ customElements.define(
         this.querySelector(".spotifystatus__preamble").innerText =
           "I'm not currently listening to anything ...";
         this.querySelector(".spotifystatus__name").innerText = "Spotify";
-        link.href = "https://open.spotify.com/user/" + username;
+        link.href = `https://open.spotify.com/user/${encodeURIComponent(username)}`;
       } else {
         this.querySelector(".spotifystatus__name").innerText =
           spotifyStatus.song + " - " + spotifyStatus.artist;

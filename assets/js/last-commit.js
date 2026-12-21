@@ -30,14 +30,7 @@ customElements.define(
         " with " +
         lastCommit.userFollowerCount +
         " followers";
-      const followerBadge =
-        "https://img.shields.io/badge/%40" +
-        lastCommit.username +
-        "-" +
-        lastCommit.userFollowerCount +
-        "%20followers-brightgreen?logo=" +
-        lastCommit.forgeShield +
-        "&style=social";
+      const followerBadge = `https://img.shields.io/badge/%40${encodeURIComponent(lastCommit.username)}-${lastCommit.userFollowerCount}%20followers-brightgreen?logo=${encodeURIComponent(lastCommit.forgeShield)}&style=social`;
       img.src = proxyImageUrl(followerBadge, api, "sm");
 
       this.querySelectorAll(".lastcommit__commit__url").forEach((c) => {

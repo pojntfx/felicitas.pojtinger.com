@@ -90,12 +90,7 @@ customElements.define(
         await fetch(`${api}/mastodon?username=${encodeURIComponent(username)}`)
       ).json();
 
-      const followerBadge =
-        "https://img.shields.io/mastodon/follow/" +
-        mastodonFeed.userID +
-        "?label=@" +
-        mastodonFeed.username +
-        "&style=social";
+      const followerBadge = `https://img.shields.io/mastodon/follow/${encodeURIComponent(mastodonFeed.userID)}?label=${encodeURIComponent(`@${mastodonFeed.username}`)}&style=social`;
       this.querySelector(".twitterfeed__user__url > img").src = proxyImageUrl(
         followerBadge,
         api,

@@ -20,16 +20,7 @@ customElements.define(
       this.querySelector(".streamstatus__channel__url").href =
         streamStatus.channelURL;
 
-      const followerBadge =
-        "https://img.shields.io/badge/%40" +
-        streamStatus.channelName +
-        "-" +
-        streamStatus.channelSubscriberCount +
-        "%20" +
-        (platform == "youtube" ? "subscribers" : "followers") +
-        "-brightgreen?logo=" +
-        platform +
-        "&style=social";
+      const followerBadge = `https://img.shields.io/badge/%40${encodeURIComponent(streamStatus.channelName)}-${streamStatus.channelSubscriberCount}%20${platform == "youtube" ? "subscribers" : "followers"}-brightgreen?logo=${encodeURIComponent(platform)}&style=social`;
       this.querySelector(".streamstatus__channel__badge").src = proxyImageUrl(
         followerBadge,
         api,
