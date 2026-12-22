@@ -34,9 +34,9 @@ header-includes:
 
 \begin{minipage}{.5\textwidth}
 \begin{tabular}{@{}p{4cm}l@{}}
-\textbf{Residence:} & NA: Vancouver, BC, Canada \\
+\textbf{Residence:} & CA: Vancouver, British Columbia \\
 & EU: Baiersbronn, Germany \\
-\textbf{Phone:} & NA: \href{tel:+17788755416}{+1 778 875 5416} \\
+\textbf{Phone:} & CA: \href{tel:+17788755416}{+1 778 875 5416} \\
 & EU: \href{tel:+4915233842326}{+49 1523 3842326} \\
 \textbf{Website:} & \href{https://felicitas.pojtinger.com/}{felicitas.pojtinger.com} \\
 \textbf{Email:} & \href{mailto:felicitas@pojtinger.com}{felicitas@pojtinger.com} \\

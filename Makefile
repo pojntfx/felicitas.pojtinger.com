@@ -33,7 +33,7 @@ $(addprefix build-pwa/,$(sts)):
 
 # Build CV
 build-cv:
-	pandoc -f markdown-implicit_figures -o static/doc/cv.pdf static/doc/cv.md
+	pandoc -f markdown-implicit_figures --pdf-engine=xelatex -o static/doc/cv.pdf static/doc/cv.md
 
 # Install
 install: $(addprefix install-cli/,$(obj)) $(addprefix install-pwa/,$(sts))
