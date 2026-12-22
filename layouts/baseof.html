@@ -1,5 +1,18 @@
+{{- $defaultLanguage := "" -}}
+{{- $languages := slice -}}
+{{- range hugo.Sites -}}
+  {{- $languages = $languages | append .Language.Name -}}
+  {{- if .Language.IsDefault -}}
+    {{- $defaultLanguage = .Language.Name -}}
+  {{- end -}}
+{{- end -}}
 <!doctype html>
-<html lang="{{ .Language.Locale }}">
+<html
+  lang="{{ .Language.Locale }}"
+  data-language="{{ .Language.Name }}"
+  data-default-language="{{ $defaultLanguage }}"
+  data-languages="{{ delimit $languages "," }}"
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

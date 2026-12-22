@@ -1,7 +1,19 @@
 baseURL: /
-locale: en-US
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
 title: Felicitas Pojtinger
 relativeURLs: true
+# See https://gohugo.io/configuration/languages/
+languages:
+  en:
+    label: English
+    weight: 1
+  de:
+    label: Deutsch
+    weight: 2
+  fr:
+    label: Français
+    weight: 3
 build:
   noJSConfigInAssets: true
 disableKinds:
