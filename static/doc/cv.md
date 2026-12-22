@@ -1,6 +1,6 @@
 ---
 author: [Curriculum Vitae]
-date: "2026-09-25"
+date: "2026-12-22"
 subject: "CV of Felicitas Pojtinger"
 keywords: [cv, curriculum-vitae, resume]
 lang: "en"
@@ -116,6 +116,7 @@ header-includes:
 ## Talks
 
 \begin{tabular}{@{}p{4cm}p{11.4cm}@{}}
+\textbf{KubeCon NA 2026:} & \href{https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1243680}{Legacy-Free, Zero-Maintenance Bare Metal Kubernetes Clusters With RISC-V and Immutable Linux} \\
 \textbf{KubeCon NA 2024:} & \href{https://kccncna2024.sched.com/event/1i7l2/building-reliable-cross-cloud-kubernetes-clusters-on-spot-instances-with-drafter-and-pvm-felicitas-pojtinger-loophole-labs}{Building Reliable Cross-Cloud Kubernetes Clusters on Spot Instances with Drafter and PVM} \\
 \textbf{KubeCon NA 2023:} & \href{https://kccncna2023.sched.com/event/1R2ok/zero-downtime-live-migration-of-stateful-vms-on-kubernetes-felicitas-pojtinger-loophole-labs}{Zero-Downtime Live Migration of Stateful VMs on Kubernetes}
 \end{tabular}
@@ -219,4 +220,4 @@ For more up-to-date info, please see [github.com/pojntfx](https://github.com/poj
 \par\medskip
 \end{multicols}
 
-Last updated 2026-09-25, Vancouver, British Columbia, Canada (Felicitas Pojtinger)
+Last updated 2026-12-22, Baiersbronn, Germany (Felicitas Pojtinger)
