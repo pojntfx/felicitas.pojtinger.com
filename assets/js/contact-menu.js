@@ -1,27 +1,14 @@
-const menus = [];
+import { bindMenu } from "./menu.js";
 
-for (const dropdown of document.querySelectorAll("[data-contact-menu]")) {
-  const button = dropdown.querySelector(".pf-v6-c-menu-toggle");
-  const menu = dropdown.querySelector(".pf-v6-c-menu");
-
-  menus.push({ button, menu });
-
-  button.addEventListener("click", (event) => {
-    event.stopPropagation();
-
-    if (button.ariaExpanded === "false") {
-      button.ariaExpanded = "true";
-    } else {
-      button.ariaExpanded = "false";
+customElements.define(
+  "contact-menu",
+  class extends HTMLElement {
+    connectedCallback() {
+      this.controller = bindMenu(this);
     }
 
-    menu.hidden = !menu.hidden;
-  });
-}
-
-window.addEventListener("click", () => {
-  for (const { button, menu } of menus) {
-    button.ariaExpanded = "false";
-    menu.hidden = true;
-  }
-});
+    disconnectedCallback() {
+      this.controller?.abort();
+    }
+  },
+);

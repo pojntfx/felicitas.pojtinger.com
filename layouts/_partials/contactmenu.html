@@ -1,8 +1,11 @@
-<div class="pf-v6-c-dropdown pf-m-expanded" data-contact-menu>
+<contact-menu>
   <button
     class="pf-v6-c-menu-toggle pf-v6-x-u-text-shadow-sm"
     id="{{ .ID }}-expanded-button"
     aria-expanded="false"
+    aria-haspopup="menu"
+    aria-controls="{{ .ID }}-dropdown-menu"
+    popovertarget="{{ .ID }}-dropdown-menu"
     type="button"
   >
     <span class="pf-v6-c-menu-toggle__text">
@@ -16,10 +19,10 @@
   </button>
 
   <div
-    class="pf-v6-c-menu"
+    class="pf-v6-c-menu pf-v6-x-c-popover-menu"
     id="{{ .ID }}-dropdown-menu"
+    popover="auto"
     aria-labelledby="{{ .ID }}-expanded-button"
-    hidden
   >
     <div class="pf-v6-c-menu__content">
       <ul role="menu" class="pf-v6-c-menu__list">
@@ -47,6 +50,4 @@
       </ul>
     </div>
   </div>
-</div>
-
-<noscript>Please enable JavaScript to view the contact menu.</noscript>
+</contact-menu>

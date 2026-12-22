@@ -1,0 +1,67 @@
+{{ $page := . }}
+{{ $currentLanguageName := .Language.Label | default .Lang }}
+<language-menu class="pf-v6-x-c-language">
+  <button
+    class="pf-v6-c-menu-toggle pf-m-plain pf-v6-x-u-text-shadow-sm pf-v6-x-c-language__toggle"
+    id="language-menu-button"
+    type="button"
+    aria-label="{{ i18n "language" }}: {{ $currentLanguageName }}"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="language-menu"
+    popovertarget="language-menu"
+    title="{{ i18n "language" }}"
+  >
+    <span class="pf-v6-c-menu-toggle__text">
+      <i class="fas fa-globe pf-v6-u-mr-xs" aria-hidden="true"></i>
+      <span class="pf-v6-x-c-language__label"
+        >{{ $currentLanguageName }}</span
+      >
+    </span>
+    <span class="pf-v6-c-menu-toggle__controls">
+      <span class="pf-v6-c-menu-toggle__toggle-icon"></span>
+      <i class="fas fa-caret-down" aria-hidden="true"></i>
+    </span>
+  </button>
+  <div
+    class="pf-v6-c-menu pf-v6-x-c-popover-menu"
+    id="language-menu"
+    popover="auto"
+    aria-labelledby="language-menu-button"
+  >
+    <div class="pf-v6-c-menu__content">
+      <ul role="menu" class="pf-v6-c-menu__list">
+        {{ range .AllTranslations }}
+          {{ $languageName := .Language.Label | default .Lang }}
+          <li class="pf-v6-c-menu__list-item" role="none">
+            <a
+              class="pf-v6-c-menu__item pf-v6-x-c-language__item{{ if eq .Lang $page.Lang }}
+                pf-m-selected
+              {{ end }}"
+              role="menuitem"
+              href="{{ .RelPermalink }}"
+              lang="{{ .Language.Locale }}"
+              hreflang="{{ .Language.Locale }}"
+              data-language="{{ .Language.Name }}"
+              {{ if eq .Lang $page.Lang }}aria-current="page"{{ end }}
+            >
+              <span>{{ $languageName }}</span>
+              {{ if eq .Lang $page.Lang }}
+                <i class="fas fa-check pf-v6-u-ml-auto" aria-hidden="true"></i>
+              {{ end }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</language-menu>
+<noscript>
+  <ul class="pf-v6-x-c-language__fallback">
+    {{ range .AllTranslations }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Language.Label | default .Lang }}</a>
+      </li>
+    {{ end }}
+  </ul>
+</noscript>

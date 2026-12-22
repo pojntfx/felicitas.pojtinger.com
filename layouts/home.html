@@ -13,6 +13,7 @@
           pf-v6-u-ml-auto
         {{ end }}"
       >
+        {{ partial "languageswitcher.html" . }}
         {{ range hugo.Data.links.navbar }}
           <a
             href="{{ .link }}"

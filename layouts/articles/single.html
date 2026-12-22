@@ -158,7 +158,11 @@
                 </div>
 
                 <a
-                  href="/articles"
+                  href="{{ with site.GetPage "/articles" }}
+                    {{ .RelPermalink }}
+                  {{ else }}
+                    {{ "articles" | relLangURL }}
+                  {{ end }}"
                   class="pf-v6-c-button pf-m-link pf-v6-u-mt-lg"
                 >
                   <span class="pf-v6-c-button__icon pf-m-start">

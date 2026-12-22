@@ -74,7 +74,7 @@
       rel="alternate"
       type="application/rss+xml"
       title="Articles on {{ .Site.Title }}"
-      href="{{ "articles/index.xml" | relURL }}"
+      href="{{ "articles/index.xml" | relLangURL }}"
     />
 
     <meta name="author" content="{{ hugo.Data.site.author }}" />
@@ -229,7 +229,7 @@
       <a
         class="pf-v6-c-skip-to-content pf-v6-c-button pf-m-primary"
         href="#main"
-        >Skip to content</a
+        >{{ i18n "skipToContent" }}</a
       >
 
       {{ partial "banner" . }}
@@ -241,7 +241,7 @@
           <div class="pf-v6-c-page__header__content--max-width">
             <a
               class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-c-page__header-brand-link--no-decoration pf-v6-u-pl-2xl pf-v6-u-pl-sm-on-xl pf-v6-x-u-hoverable-parent pf-v6-x-u-hoverable-parent--rotate"
-              href="{{ .Site.BaseURL }}"
+              href="{{ .Site.Home.RelPermalink }}"
             >
               <img
                 src="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=sm"
@@ -263,6 +263,7 @@
             <div
               class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pr-2xl pf-v6-u-pr-0-on-xl"
             >
+              {{ partial "languageswitcher.html" . }}
               {{ range hugo.Data.links.navbar }}
                 <a
                   href="{{ .link }}"
