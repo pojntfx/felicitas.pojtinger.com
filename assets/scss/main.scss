@@ -905,6 +905,22 @@ spotify-status {
   word-break: keep-all;
 }
 
+fallback-notice .pf-v6-c-alert-group.pf-m-toast {
+  inset-block-start: auto;
+  inset-block-end: var(--pf-t--global--spacer--xl);
+  inset-inline-end: var(--pf-t--global--spacer--xl);
+  width: auto;
+  max-inline-size: 28rem;
+
+  @media screen and (
+    max-width: pf-v6-max-width-bp($pf-v6-global--breakpoint--sm)
+  ) {
+    inset-block-end: var(--pf-t--global--spacer--md);
+    inset-inline: var(--pf-t--global--spacer--md);
+    max-inline-size: none;
+  }
+}
+
 .twitterfeed {
   margin-top: -1rem;
 }

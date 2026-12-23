@@ -1,0 +1,11 @@
+{{ $isFallback := false }}
+{{ if not .Language.IsDefault }}
+  {{ if .Params.translated }}
+    {{ $isFallback = false }}
+  {{ else if .Params.fallback }}
+    {{ $isFallback = true }}
+  {{ else if or (eq .Kind "home") (eq .Kind "section") }}
+    {{ $isFallback = true }}
+  {{ end }}
+{{ end }}
+{{ return $isFallback }}

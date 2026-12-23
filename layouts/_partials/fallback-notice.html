@@ -1,0 +1,35 @@
+{{ if partial "is-fallback.html" . }}
+  <fallback-notice>
+    <div
+      class="pf-v6-c-alert-group pf-m-toast"
+      role="list"
+      aria-live="polite"
+      aria-atomic="false"
+    >
+      <div class="pf-v6-c-alert-group__item" role="listitem">
+        <div class="pf-v6-c-alert pf-m-info" role="alert">
+          <div class="pf-v6-c-alert__icon">
+            <i class="fas fa-info-circle" aria-hidden="true"></i>
+          </div>
+          <p class="pf-v6-c-alert__title">
+            {{ i18n "fallbackNotice" }}
+            <a href="{{ hugo.Data.site.source }}" target="_blank" rel="noopener"
+              >{{ i18n "fallbackNoticeSource" }}</a
+            >
+          </p>
+          <div class="pf-v6-c-alert__action">
+            <button
+              class="pf-v6-c-button pf-m-plain"
+              type="button"
+              aria-label="{{ i18n "fallbackDismiss" }}"
+            >
+              <span class="pf-v6-c-button__icon">
+                <i class="fas fa-times" aria-hidden="true"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </fallback-notice>
+{{ end }}

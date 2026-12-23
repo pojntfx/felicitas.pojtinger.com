@@ -77,6 +77,35 @@
       href="{{ "articles/index.xml" | relLangURL }}"
     />
 
+    {{ $fallback := partial "is-fallback.html" . }}
+    {{ $source := . }}
+    {{ $translations := slice }}
+    {{ range .AllTranslations }}
+      {{ if not (partial "is-fallback.html" .) }}
+        {{ $translations = $translations | append . }}
+      {{ end }}
+      {{ if .Language.IsDefault }}
+        {{ $source = . }}
+      {{ end }}
+    {{ end }}
+    {{ $canonical := cond $fallback $source.Permalink .Permalink }}
+    {{ if $fallback }}
+      <meta name="robots" content="noindex, follow" />
+    {{ end }}
+    <link rel="canonical" href="{{ $canonical }}" />
+    {{ if gt (len $translations) 1 }}
+      {{ range $translations }}
+        <link
+          rel="alternate"
+          hreflang="{{ .Language.Locale }}"
+          href="{{ .Permalink }}"
+        />
+        {{ if .Language.IsDefault }}
+          <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
     <meta name="author" content="{{ hugo.Data.site.author }}" />
     <meta
       name="fediverse:creator"
@@ -100,7 +129,7 @@
     {{ $header := resources.Get "img/header.png" }}
     {{ $header := $header.Process "webp" }}
     <meta property="og:image" content="{{ $header.Permalink }}" />
-    <meta property="og:url" content="{{ .Site.BaseURL }}" />
+    <meta property="og:url" content="{{ $canonical }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="{{ hugo.Data.site.author }}" />
     <meta property="og:locale" content="{{ .Language.Locale }}" />

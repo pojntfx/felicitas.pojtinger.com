@@ -12,6 +12,7 @@ customElements.define(
           const link = event.target.closest("a[data-language]");
           if (link) {
             localStorage.setItem("language", link.dataset.language);
+            localStorage.removeItem("fallback-notice-dismissed");
           }
         },
         { signal: controller.signal },
