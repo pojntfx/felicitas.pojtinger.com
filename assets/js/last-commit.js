@@ -1,5 +1,21 @@
 import { proxyImageUrl } from "./image-proxy.js";
 
+const waitForImages = (images) =>
+  Promise.all(
+    images.map(
+      (image) =>
+        new Promise((resolve) => {
+          if (image.complete) {
+            resolve();
+            return;
+          }
+
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }),
+    ),
+  );
+
 customElements.define(
   "last-commit",
   class extends HTMLElement {
@@ -13,6 +29,8 @@ customElements.define(
       const lastCommit = await (await fetch(`${api}/forges?${params}`)).json();
 
       const forgeIcon = this.querySelector(".lastcommit__forge__icon");
+      const followerBadge = this.querySelector("#lastcommit__user__url__img");
+
       forgeIcon.src = lastCommit.forgeIcon;
       forgeIcon.alt = lastCommit.forgeDomain;
 
@@ -23,19 +41,14 @@ customElements.define(
         el.href = lastCommit.userURL;
       });
 
-      const img = this.querySelector("#lastcommit__user__url__img");
-
-      img.alt =
+      followerBadge.alt =
         lastCommit.username +
         " with " +
         lastCommit.userFollowerCount +
         " followers";
-      const followerBadge = `https://img.shields.io/badge/%40${encodeURIComponent(lastCommit.username)}-${lastCommit.userFollowerCount}%20followers-brightgreen?logo=${encodeURIComponent(lastCommit.forgeShield)}&style=social`;
-      img.src = proxyImageUrl(followerBadge, api, "sm");
 
-      this.querySelectorAll(".lastcommit__commit__url").forEach((c) => {
-        c.href = lastCommit.lastCommitURL;
-      });
+      const followerBadgeURL = `https://img.shields.io/badge/%40${encodeURIComponent(lastCommit.username)}-${lastCommit.userFollowerCount}%20followers-brightgreen?logo=${encodeURIComponent(lastCommit.forgeShield)}&style=social`;
+      followerBadge.src = proxyImageUrl(followerBadgeURL, api, "sm");
 
       const diff = Math.ceil(
         (new Date() - new Date(lastCommit.lastCommitTime)) / 36e5,
@@ -58,33 +71,10 @@ customElements.define(
           ? `${lastCommit.lastCommitRepoName.substring(0, 19)} …`
           : lastCommit.lastCommitRepoName;
 
-      this.querySelectorAll(".lastcommit__skeleton").forEach((el) => {
-        el.classList.remove(
-          "pf-v6-u-display-inline-block",
-          "pf-v6-u-display-flex-on-md",
-        );
-        el.classList.add("pf-v6-u-display-none");
-      });
-      this.querySelectorAll(".lastcommit__content").forEach((el) => {
-        el.classList.remove("pf-v6-u-display-none");
-        el.classList.add("pf-v6-u-display-inline");
-      });
-      this.querySelector(
-        ".lastcommit__user__url.lastcommit__content",
-      ).classList.remove("pf-v6-u-display-inline");
-      this.querySelector(
-        ".lastcommit__user__url.lastcommit__content",
-      ).classList.add("pf-v6-u-display-flex");
+      await waitForImages([forgeIcon, followerBadge]);
 
-      const actionsItems = this.querySelectorAll(
-        ".pf-v6-c-code-block__actions-item",
-      );
-      actionsItems[0].classList.add("pf-v6-u-py-sm");
-      actionsItems[1].classList.add("pf-v6-u-pb-sm", "pf-v6-u-pt-sm-on-lg");
-
-      this.querySelector(".pf-v6-c-code-block__header").classList.remove(
-        "pf-v6-u-py-sm",
-      );
+      this.querySelector(".lastcommit__loading").hidden = true;
+      this.querySelector(".lastcommit__loaded").hidden = false;
     }
   },
 );
