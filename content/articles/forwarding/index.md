@@ -18,6 +18,8 @@ draft: true
 
 - Full setup for a GNOME Boxes VM with a GNOME OS host, Fedora 45 guest, `pojntfx@vsock/3`, and guest port `3080`.
 
+- Other standardized alternatives: FIDO2 SSH and PIV SSH
+
 - Host: configure `gpg-agent` for current and future Bash shells:
 
 ```bash
@@ -66,18 +68,14 @@ printf '%s\n' 'd %t/gnupg 0700' > ~/.config/user-tmpfiles.d/gnupg.conf
 systemctl --user restart systemd-tmpfiles-setup.service
 ```
 
-- Host: determine the socket paths:
+- Host: determine the socket paths and open the primary forwarded session:
 
 ```bash
 GPG_LOCAL="$(gpgconf --list-dirs agent-extra-socket)"
 GPG_REMOTE="$(ssh pojntfx@vsock/3 gpgconf --list-dirs agent-socket)"
 SSH_LOCAL="$(gpgconf --list-dirs agent-ssh-socket)"
 SSH_REMOTE="/run/user/$(ssh pojntfx@vsock/3 id -u)/gnupg/S.gpg-agent.host-ssh"
-```
 
-- Host: open the primary forwarded session:
-
-```bash
 ssh -t \
   -o ExitOnForwardFailure=yes \
   -R "$GPG_REMOTE:$GPG_LOCAL" \
