@@ -148,195 +148,136 @@
 </div>
 
 {{ if hugo.Data.integrations.github.projects }}
-  <section id="projects">
-    <div
-      class="pf-v6-c-card pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-u-mt-xl pf-v6-x-u-transparent pf-v6-x-u-borderless pf-v6-x-u-no-shadow"
-    >
-      <div class="pf-v6-x-c-projects--max-width">
-        <div
-          class="pf-v6-c-card__title pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center pf-v6-u-pt-0 pf-v6-u-pb-0 pf-v6-u-px-0"
-        >
-          <h2
-            class="pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-c-card__title-text"
+  <section
+    id="projects"
+    class="pf-v6-x-c-projects"
+    aria-labelledby="projects-title"
+  >
+    <div class="pf-v6-x-c-projects--max-width">
+      <h2
+        id="projects-title"
+        class="pf-v6-c-title pf-m-h2 pf-v6-x-c-projects__title pf-v6-x-u-text-shadow pf-v6-x-m-no-highlight--dark"
+      >
+        Projects
+      </h2>
+      {{ range hugo.Data.projects_gen }}
+        <div class="pf-v6-x-c-projects__group">
+          <h3
+            class="pf-v6-c-title pf-m-h3 pf-v6-x-c-projects__group-title pf-v6-x-u-text-shadow pf-v6-x-m-no-highlight--dark"
           >
-            Projects
-          </h2>
-        </div>
-        <div class="pf-v6-c-card__body pf-v6-u-px-0 pf-v6-u-pb-0">
-          <ul>
-            {{ range hugo.Data.projects_gen }}
-              <li>
-                <h3
-                  class="pf-v6-u-font-size-xl pf-v6-u-my-md pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding"
+            {{ .title }}
+          </h3>
+          <ul class="pf-v6-l-gallery pf-m-gutter pf-v6-x-c-projects__grid">
+            {{ range sort .projects "stars" "desc" }}
+              <li class="pf-v6-l-gallery__item">
+                <a
+                  href="{{ .url }}"
+                  target="_blank"
+                  rel="noopener"
+                  class="pf-v6-x-c-project-card__link"
+                  aria-label="{{ .title }}"
                 >
-                  {{ .title }}
-                </h3>
-                <div
-                  class="pf-v6-l-gallery pf-m-gutter pf-v6-l-gallery--max-500"
-                >
-                  {{ range sort .projects "stars" "desc" }}
-                    <div class="pf-v6-l-gallery__item">
-                      <a
-                        href="{{ .url }}"
-                        target="_blank"
-                        rel="noopener"
-                        class="pf-v6-x-m-no-decoration pf-v6-x-u-color-light-100"
-                      >
-                        <div
-                          class="pf-v6-c-card pf-m-clickable pf-v6-u-h-100"
-                          style="background: {{ safeCSS .background }}"
-                        >
-                          <div class="pf-v6-c-card__header">
-                            <div
-                              class="pf-v6-c-card__header-main pf-v6-u-w-100 pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-space-between pf-v6-u-flex-direction-column pf-v6-u-flex-direction-row-on-sm pf-v6-x-u-overflow-x-auto pf-v6-x-u-white-space-nowrap"
-                            >
-                              <div
-                                class="pf-v6-c-card__title pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center"
-                              >
-                                {{ with .icon }}
-                                  <img
-                                    alt="Icon"
-                                    src="{{ partial "api-base" $ }}/image?url={{ . | urlquery }}&amp;size=sm"
-                                    class="pf-v6-x-c-project__icon"
-                                  />
-                                {{ end }}
-                                <span
-                                  class="pf-v6-u-mr-sm pf-v6-c-card__title-text pf-v6-x-u-color-light-100"
-                                  >{{ .title | truncate 18 }}</span
-                                >
-                              </div>
-                              <div
-                                class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-u-font-size-sm pf-v6-u-ml-sm"
-                              >
-                                <i
-                                  class="fas fa-calendar-alt"
-                                  aria-hidden="true"
-                                ></i>
-                                <span class="pf-v6-u-ml-sm"
-                                  >{{ .date | time.Format ":date_medium" }}</span
-                                >
-                              </div>
-                            </div>
-                          </div>
-
-                          <div
-                            class="pf-v6-c-card__body pf-v6-u-text-align-center pf-v6-u-text-align-start-on-sm"
-                          >
-                            <p class="pf-v6-u-mb-md">{{ .description }}</p>
-
-                            <div class="pf-v6-c-label-group">
-                              <div class="pf-v6-c-label-group__main">
-                                <ul
-                                  class="pf-v6-c-label-group__list"
-                                  role="list"
-                                  aria-label="Topic list"
-                                >
-                                  {{ range first 3 .topics }}
-                                    <li class="pf-v6-c-label-group__list-item">
-                                      <span
-                                        class="pf-v6-c-label pf-v6-c-label--transparent"
-                                      >
-                                        <span class="pf-v6-c-label__content">
-                                          <span class="pf-v6-c-label__text">
-                                            {{ . }}
-                                          </span>
-                                        </span>
-                                      </span>
-                                    </li>
-                                  {{ end }}
-                                </ul>
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            class="pf-v6-c-card__footer pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-space-between pf-v6-u-flex-direction-column pf-v6-u-flex-direction-row-on-sm pf-v6-x-u-color-light-200 pf-v6-u-font-size-sm"
-                          >
-                            <div
-                              class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-mb-md pf-v6-u-mb-0-on-sm"
-                            >
-                              <div
-                                class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-u-mr-sm"
-                              >
-                                <i
-                                  class="fas fa-language"
-                                  aria-hidden="true"
-                                ></i>
-                                <span class="pf-v6-u-ml-sm"
-                                  >{{ .language }}</span
-                                >
-                              </div>
-                              {{ if .license }}
-                                <div
-                                  class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center"
-                                >
-                                  <i
-                                    class="fas fa-balance-scale"
-                                    aria-hidden="true"
-                                  ></i>
-                                  <span class="pf-v6-u-ml-sm"
-                                    >{{ .license }}</span
-                                  >
-                                </div>
-                              {{ end }}
-                            </div>
-                            <div
-                              class="pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-align-items-center"
-                            >
-                              <div class="pf-v6-u-mb-sm">
-                                <i
-                                  class="{{ .forgeIcon }}"
-                                  aria-hidden="true"
-                                ></i>
-                                <span class="pf-v6-u-ml-sm"
-                                  >{{ .forgeName }}</span
-                                >
-                              </div>
-                              <div
-                                class="pf-v6-u-display-flex pf-v6-u-align-items-center"
-                              >
-                                <div
-                                  class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-u-mr-sm"
-                                >
-                                  <i class="fas fa-star" aria-hidden="true"></i>
-                                  <span class="pf-v6-u-ml-sm"
-                                    >{{ .stars }}</span
-                                  >
-                                </div>
-                                <div
-                                  class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-u-mr-sm"
-                                >
-                                  <i
-                                    class="fas fa-code-branch"
-                                    aria-hidden="true"
-                                  ></i>
-                                  <span class="pf-v6-u-ml-sm"
-                                    >{{ .forks }}</span
-                                  >
-                                </div>
-                                <div
-                                  class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center"
-                                >
-                                  <i
-                                    class="fas fa-dot-circle"
-                                    aria-hidden="true"
-                                  ></i>
-                                  <span class="pf-v6-u-ml-sm"
-                                    >{{ .issues }}</span
-                                  >
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </a>
+                  <div
+                    class="pf-v6-c-card pf-m-compact pf-v6-x-c-project-card"
+                    style="background: {{ safeCSS .background }}"
+                  >
+                    <div
+                      class="pf-v6-c-card__title pf-v6-x-c-project-card__title"
+                    >
+                      {{ with .icon }}
+                        <img
+                          alt=""
+                          src="{{ partial "api-base" $ }}/image?url={{ . | urlquery }}&amp;size=sm"
+                          class="pf-v6-x-c-project-card__icon"
+                        />
+                      {{ end }}
+                      <h4 class="pf-v6-c-card__title-text">{{ .title }}</h4>
                     </div>
-                  {{ end }}
-                </div>
+                    <div class="pf-v6-c-card__body">
+                      <p class="pf-v6-x-c-project-card__description">
+                        {{ .description }}
+                      </p>
+                      {{ with .topics }}
+                        <ul
+                          class="pf-v6-x-c-project-card__topics"
+                          aria-label="{{ i18n "projectTopics" }}"
+                        >
+                          {{ range first 3 . }}
+                            <li>
+                              <span class="pf-v6-c-label pf-v6-c-label--transparent">
+                                <span class="pf-v6-c-label__content">
+                                  <span class="pf-v6-c-label__text">{{ . }}</span>
+                                </span>
+                              </span>
+                            </li>
+                          {{ end }}
+                        </ul>
+                      {{ end }}
+                    </div>
+                    <div class="pf-v6-c-card__footer">
+                      <ul class="pf-v6-x-c-project-card__meta">
+                        <li>
+                          <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectPublished" }}:</span
+                          >{{ .date | time.Format ":date_medium" }}
+                        </li>
+                        <li>
+                          <i class="fas fa-language" aria-hidden="true"></i>
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectLanguage" }}:</span
+                          >{{ .language }}
+                        </li>
+                        {{ if .license }}
+                          <li>
+                            <i
+                              class="fas fa-balance-scale"
+                              aria-hidden="true"
+                            ></i>
+                            <span class="pf-v6-screen-reader"
+                              >{{ i18n "projectLicense" }}:</span
+                            >{{ .license }}
+                          </li>
+                        {{ end }}
+                      </ul>
+                      <ul class="pf-v6-x-c-project-card__stats">
+                        <li>
+                          <img
+                            src="{{ .forgeIcon }}"
+                            alt=""
+                            class="pf-v6-x-c-project-card__forge-icon"
+                          />
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectForge" }}:</span
+                          >{{ .forgeName }}
+                        </li>
+                        <li>
+                          <i class="fas fa-star" aria-hidden="true"></i>
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectStars" }}:</span
+                          >{{ .stars }}
+                        </li>
+                        <li>
+                          <i class="fas fa-code-branch" aria-hidden="true"></i>
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectForks" }}:</span
+                          >{{ .forks }}
+                        </li>
+                        <li>
+                          <i class="fas fa-dot-circle" aria-hidden="true"></i>
+                          <span class="pf-v6-screen-reader"
+                            >{{ i18n "projectIssues" }}:</span
+                          >{{ .issues }}
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </a>
               </li>
             {{ end }}
           </ul>
         </div>
-      </div>
+      {{ end }}
     </div>
   </section>
 {{ end }}
