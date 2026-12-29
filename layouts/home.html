@@ -1,6 +1,6 @@
 {{ define "header" }}
   <header
-    class="pf-v6-c-page__header pf-v6-c-page__header--index pf-v6-c-page__header--max-width pf-v6-c-page__header--overlay pf-v6-c-page__header--overlay--index pf-v6-x-u-white-space-nowrap pf-v6-x-u-overflow-x-auto"
+    class="pf-v6-c-page__header pf-v6-c-page__header--index pf-v6-c-page__header--max-width pf-v6-c-page__header--overlay pf-v6-c-page__header--overlay--index pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-x-u-white-space-nowrap pf-v6-x-u-overflow-x-auto"
   >
     <div class="pf-v6-c-page__header__content--max-width">
       {{ if hugo.Data.integrations.spotify.enabled }}
@@ -9,7 +9,7 @@
 
 
       <div
-        class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pl-sm pf-v6-u-mr-lg pf-v6-u-mr-0-on-xl {{ if not hugo.Data.integrations.spotify.enabled }}
+        class="pf-v6-u-display-flex pf-v6-u-align-items-center {{ if not hugo.Data.integrations.spotify.enabled }}
           pf-v6-u-ml-auto
         {{ end }}"
       >

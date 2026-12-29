@@ -47,6 +47,7 @@ html {
 
 :root {
   --pf-x-base-color: #0066cc;
+  --pf-x-header-height: 69px; // Keep in sync with the rendered header height
   @media (prefers-color-scheme: dark) {
     --pf-x-base-color: #92c5f9;
   }
@@ -307,7 +308,7 @@ spotify-status {
 }
 
 .pf-v6-c-page__main--with-overlay {
-  padding-top: 100px;
+  padding-top: var(--pf-x-header-height);
   background: color-mix(
     in srgb,
     var(--pf-x-base-color) 5%,
@@ -395,6 +396,7 @@ spotify-status {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 52px; // Keep the header content height stable while the dynamic header loads
 }
 
 .pf-v6-x-c-page__main-section--full-width-lg {
@@ -429,14 +431,50 @@ spotify-status {
   top: 0;
   left: 0;
   right: 0;
-  height: 100px;
-  margin-bottom: -100px;
+  height: var(--pf-x-header-height);
+  margin-bottom: calc(var(--pf-x-header-height) * -1);
 
   &.pf-v6-c-page__header--overlay--index {
     position: relative;
     margin: 0 auto;
-    margin-bottom: -100px;
+    margin-bottom: calc(var(--pf-x-header-height) * -1);
   }
+}
+
+.pf-v6-c-page__header--overlay[data-header] {
+  border-bottom-color: transparent;
+}
+
+@media screen and (max-width: pf-v6-max-width-bp($pf-v6-global--breakpoint--lg)) {
+  .pf-v6-c-page__header--overlay[data-header][data-header-breakpoint="lg"] {
+    background-color: var(
+      --pf-t--global--background--color--secondary--default
+    );
+  }
+}
+
+.pf-v6-c-page__header--overlay[data-header].pf-v6-x-u-blur {
+  border-bottom-color: var(--pf-t--global--border--color--subtle);
+  background: color-mix(
+    in srgb,
+    var(--pf-x-base-color) 5%,
+    color-mix(in srgb, var(--pf-t--color--white) 50%, transparent)
+  ) !important;
+
+  @media (prefers-color-scheme: dark) {
+    background: color-mix(
+      in srgb,
+      var(--pf-x-base-color) 5%,
+      color-mix(in srgb, var(--pf-t--color--gray--80) 50%, transparent)
+    ) !important;
+  }
+}
+
+.pf-v6-x-header-trigger {
+  block-size: 1px;
+  margin-block-end: -1px;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .pf-v6-x-u-nowrap {

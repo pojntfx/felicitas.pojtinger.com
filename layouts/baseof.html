@@ -264,12 +264,18 @@
       {{ partial "banner" . }}
 
       {{ block "header" . }}
+        {{ $headerBreakpoint := "never" }}
+        {{ if eq .Kind "page" }}
+          {{ $headerBreakpoint = "lg" }}
+        {{ end }}
         <header
-          class="pf-v6-c-page__header pf-v6-c-page__header--max-width pf-v6-x-u-blur pf-v6-c-page__header--overlay pf-v6-u-box-shadow-sm pf-v6-x-u-white-space-nowrap pf-v6-x-u-overflow-x-auto"
+          data-header
+          data-header-breakpoint="{{ $headerBreakpoint }}"
+          class="pf-v6-c-page__header pf-v6-c-page__header--max-width pf-v6-c-page__header--overlay pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-x-u-white-space-nowrap pf-v6-x-u-overflow-x-auto"
         >
           <div class="pf-v6-c-page__header__content--max-width">
             <a
-              class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-c-page__header-brand-link--no-decoration pf-v6-u-pl-2xl pf-v6-u-pl-sm-on-xl pf-v6-x-u-hoverable-parent pf-v6-x-u-hoverable-parent--rotate"
+              class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-c-page__header-brand-link--no-decoration pf-v6-x-u-hoverable-parent pf-v6-x-u-hoverable-parent--rotate"
               href="{{ .Site.Home.RelPermalink }}"
             >
               <img
@@ -290,7 +296,7 @@
             </a>
 
             <div
-              class="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-pr-2xl pf-v6-u-pr-0-on-xl"
+              class="pf-v6-u-display-flex pf-v6-u-align-items-center"
             >
               {{ partial "languageswitcher.html" . }}
               {{ range hugo.Data.links.navbar }}
