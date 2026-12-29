@@ -1,0 +1,45 @@
+<ul class="twitterfeed__tweets">
+  {{ $showStats := .ShowStats }}
+  {{ range seq 6 }}
+    <li class="twitterfeed__post twitterfeed__skeleton">
+      <div class="twitterfeed__post__header">
+        <div
+          class="pf-v6-c-skeleton pf-m-circle twitterfeed__post__avatar"
+        ></div>
+        <div class="twitterfeed__post__author">
+          <div class="pf-v6-c-skeleton pf-m-text-sm pf-m-width-md"></div>
+          <div
+            class="pf-v6-c-skeleton pf-m-text-sm twitterfeed__skeleton__username"
+          ></div>
+        </div>
+      </div>
+      <div class="twitterfeed__post__body">
+        <div
+          class="pf-v6-c-skeleton pf-m-text-md pf-v6-u-mb-xs pf-v6-u-w-100"
+        ></div>
+        <div
+          class="pf-v6-c-skeleton pf-m-text-md pf-v6-u-mb-xs pf-v6-u-w-100"
+        ></div>
+        <div class="pf-v6-c-skeleton pf-m-text-md pf-m-width-lg"></div>
+      </div>
+      <div class="twitterfeed__post__meta">
+        <div
+          class="pf-v6-c-skeleton pf-m-text-sm twitterfeed__skeleton__timestamp"
+        ></div>
+        {{ if $showStats }}
+          <div class="twitterfeed__post__stats">
+            <div
+              class="pf-v6-c-skeleton pf-m-text-sm twitterfeed__skeleton__stat"
+            ></div>
+            <div
+              class="pf-v6-c-skeleton pf-m-text-sm twitterfeed__skeleton__stat"
+            ></div>
+            <div
+              class="pf-v6-c-skeleton pf-m-text-sm twitterfeed__skeleton__stat"
+            ></div>
+          </div>
+        {{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>
