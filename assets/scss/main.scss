@@ -397,6 +397,12 @@ spotify-status {
   align-items: center;
 }
 
+.pf-v6-x-c-page__main-section--full-width-lg {
+  @media screen and (min-width: $pf-v6-global--breakpoint--lg) {
+    width: min(1128px, calc(100% - var(--pf-t--global--spacer--2xl)));
+  }
+}
+
 .pf-v6-c-page__header--max-width {
   display: flex;
   align-items: center;
@@ -667,7 +673,7 @@ spotify-status {
 }
 
 .pf-v6-c-card--full-width-lg {
-  @media screen and (max-width: 1199px) {
+  @media screen and (max-width: pf-v6-max-width-bp($pf-v6-global--breakpoint--lg)) {
     border-radius: 0;
 
     &::before {
