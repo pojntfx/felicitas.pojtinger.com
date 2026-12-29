@@ -284,11 +284,13 @@
                 class="pf-v6-c-avatar pf-v6-u-mr-md pf-v6-c-avatar--navbar"
               />
               <div>
-                <h2 class="pf-v6-u-font-size-sm pf-v6-x-u-text-shadow-sm">
+                <span
+                  class="pf-v6-u-display-block pf-v6-u-font-size-sm pf-v6-x-u-text-shadow"
+                >
                   {{ hugo.Data.person.name }}
-                </h2>
+                </span>
                 <h1
-                  class="pf-v6-u-font-size-md pf-v6-u-font-weight-bold pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow-sm"
+                  class="pf-v6-c-title pf-m-md pf-v6-u-display-block pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow"
                 >
                   {{ .Title }}
                 </h1>
@@ -304,7 +306,7 @@
                   href="{{ .link }}"
                   {{ if .newTab }}target="_blank"{{ end }}
                   rel="noopener"
-                  class="pf-v6-c-button pf-v6-c-button--header pf-v6-x-u-text-shadow-sm pf-m-plain pf-v6-u-ml-2xl--first-child"
+                  class="pf-v6-c-button pf-v6-c-button--header pf-v6-x-u-text-shadow pf-m-plain pf-v6-u-ml-2xl--first-child"
                 >
                   <span class="pf-v6-c-button__icon pf-m-start">
                     <i class="{{ .icon }}" aria-hidden="true"></i> </span

@@ -15,10 +15,10 @@
 
 
     <section
-      class="pf-v6-c-page__main-section pf-m-fill pf-v6-x-u-transparent pf-v6-x-u-borderless pf-v6-c-page__main-section--max-width pf-v6-u-px-md pf-v6-u-px-0-on-xl pf-v6-u-py-md"
+      class="pf-v6-c-page__main-section pf-m-fill pf-v6-x-u-transparent pf-v6-x-u-borderless pf-v6-c-page__main-section--max-width pf-v6-u-px-md pf-v6-u-px-0-on-xl pf-v6-u-pt-0 pf-v6-u-pb-md"
     >
       <div class="pf-v6-c-page__main">
-        <div class="pf-v6-l-gallery pf-m-gutter pf-v6-l-gallery--max-350">
+        <div class="pf-v6-l-gallery pf-m-gutter pf-v6-l-gallery--max-256">
           {{ range .Pages }}
             <div class="pf-v6-l-gallery__item">
               <a
@@ -40,16 +40,18 @@
                     </div>
                   </div>
                   <div class="pf-v6-c-card__title pf-v6-u-pt-md pf-v6-u-pb-sm">
-                    <div class="pf-v6-c-card__title-text">
+                    <h2 class="pf-v6-c-card__title-text">
                       {{ .Title }}
-                    </div>
+                    </h2>
                   </div>
                   {{ if .Params.Excerpt }}
                     <div class="pf-v6-c-card__body pf-v6-u-pb-sm">
                       {{ .Params.Excerpt }}
                     </div>
                   {{ end }}
-                  <div class="pf-v6-c-card__footer pf-v6-u-color-200">
+                  <div
+                    class="pf-v6-c-card__footer pf-v6-u-color-200 pf-v6-u-font-size-xs"
+                  >
                     {{ .Date | time.Format ":date_long" }}
                   </div>
                 </div>

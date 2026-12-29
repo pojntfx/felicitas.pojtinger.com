@@ -10,7 +10,8 @@
 
 @include fontsource.faces(
   $metadata: lato.$metadata,
-  $weights: 400,
+  $weights: (400, 700),
+  $styles: (normal, italic),
   $display: fallback
 );
 
@@ -59,6 +60,23 @@ html {
     @supports (color: AccentColor) {
       --pf-x-base-color: oklch(from AccentColor max(0.85, l) c h);
     }
+  }
+
+  --pf-x-shadow: 0 0 4px
+    color-mix(in srgb, var(--pf-t--color--white) 30%, transparent);
+  --pf-x-card-background-color: color-mix(
+    in srgb,
+    var(--pf-x-base-color) 5%,
+    rgba(255, 255, 255, 0.85)
+  );
+  @media (prefers-color-scheme: dark) {
+    --pf-x-shadow: 0 0 4px
+      color-mix(in srgb, var(--pf-t--color--black) 30%, transparent);
+    --pf-x-card-background-color: color-mix(
+      in srgb,
+      var(--pf-x-base-color) 5%,
+      rgba(41, 41, 41, 0.85)
+    );
   }
 
   --pf-t--global--color--brand--100: color-mix(
@@ -144,6 +162,9 @@ html {
     "Lato", redhatdisplayvf, redhatdisplay, helvetica, arial, sans-serif;
   --pf-t--global--font--family--100:
     "Lato", redhattextvf, redhattext, helvetica, arial, sans-serif;
+  --pf-t--global--font--weight--200: 700;
+  --pf-t--global--font--weight--300: 700;
+  --pf-t--global--font--weight--400: 700;
 }
 
 .pf-v6-x-m-no-decoration {
@@ -169,20 +190,17 @@ spotify-status {
 }
 
 .pf-v6-x-c-article__header {
-  max-height: 35rem;
+  height: auto;
   object-fit: cover;
 }
 
 .pf-v6-c-avatar--main {
-  width: 250px;
+  width: 140px;
   height: 100%;
   max-width: 100%;
   object-fit: cover;
-  box-shadow: 0 0 14px var(--pf-t--color--white);
-
-  @media (prefers-color-scheme: dark) {
-    box-shadow: 0 0 4px var(--pf-t--color--black);
-  }
+  text-align: center;
+  filter: drop-shadow(var(--pf-x-shadow));
 
   &__wrapper {
     display: grid;
@@ -202,16 +220,59 @@ spotify-status {
 }
 
 .pf-v6-x-person__header {
-  max-width: 1024px;
-  margin: 3rem auto;
-  margin-bottom: 5rem;
+  --pf-x-person__header--label-height: 1.625rem;
+  --pf-x-person__header--side-width: clamp(16.25rem, 32vw, 18.75rem);
 
-  @media screen and (min-width: 826px) {
-    margin-bottom: 3rem !important;
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  margin-bottom: var(--pf-t--global--spacer--xl);
+  padding-block-start: var(--pf-t--global--spacer--xl);
+  padding-block-end: 0;
+
+  @media screen and (max-width: 767px) {
+    > .pf-v6-l-grid__item:last-child {
+      flex-direction: row !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--pf-t--global--spacer--sm);
+    }
+
+    > .pf-v6-l-grid__item:last-child > .pf-v6-c-button {
+      margin-block-end: 0 !important;
+      margin-inline-end: 0 !important;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns:
+      var(--pf-x-person__header--side-width) auto
+      var(--pf-x-person__header--side-width);
+    justify-content: center;
+
+    > .pf-v6-l-grid__item {
+      grid-column: auto;
+    }
+
+    > .pf-v6-l-grid__item:first-child,
+    > .pf-v6-l-grid__item:last-child {
+      padding-bottom: var(--pf-x-person__header--label-height);
+    }
+
+    > .pf-v6-l-grid__item:last-child {
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      gap: var(--pf-t--global--spacer--md);
+    }
+
+    > .pf-v6-l-grid__item:last-child > .pf-v6-c-button {
+      margin-inline-end: 0 !important;
+    }
   }
 
   @media screen and (min-width: 1146px) {
-    margin-bottom: 2rem !important;
+    padding-block-start: var(--pf-t--global--spacer--2xl);
   }
 
   &,
@@ -229,18 +290,29 @@ spotify-status {
 }
 
 .pf-v6-x-c-avatar__figcaption {
-  margin-left: 0 auto;
+  margin-inline: auto;
   transform: translateY(-50%);
   z-index: 2;
 }
 
+.pf-v6-c-card {
+  --pf-v6-c-card--first-child--PaddingBlockStart: var(
+    --pf-t--global--spacer--md
+  );
+  --pf-v6-c-card--child--PaddingInlineStart: var(--pf-t--global--spacer--md);
+  --pf-v6-c-card--child--PaddingInlineEnd: var(--pf-t--global--spacer--md);
+  --pf-v6-c-card--child--PaddingBlockEnd: var(--pf-t--global--spacer--md);
+  --pf-v6-c-card__title--not--last-child--PaddingBlockEnd: var(
+    --pf-t--global--spacer--sm
+  );
+}
+
 .pf-v6-c-card--overlay {
-  transform: translateY(50%);
   max-width: 760px;
   margin: 0 auto;
 
-  @media screen and (max-width: 1145px) {
-    transform: translateY(0);
+  @media screen and (min-width: 1146px) {
+    transform: translateY(50%);
   }
 }
 
@@ -370,7 +442,8 @@ spotify-status {
 
 .pf-v6-c-card__header-main__img {
   width: 100%;
-  height: 300px;
+  aspect-ratio: 2;
+  height: auto;
   object-fit: cover;
 }
 
@@ -532,12 +605,8 @@ spotify-status {
   }
 }
 
-.pf-v6-l-gallery--max-350 {
-  --pf-v6-l-gallery--GridTemplateColumns--min: 350px;
-
-  @media screen and (max-width: 412px) {
-    --pf-v6-l-gallery--GridTemplateColumns--min: calc(100vw-48px);
-  }
+.pf-v6-l-gallery--max-256 {
+  --pf-v6-l-gallery--GridTemplateColumns--min: 16rem;
 }
 
 .pf-v6-l-gallery--max-500 {
@@ -589,9 +658,11 @@ spotify-status {
 
 .pf-v6-c-button--header {
   color: var(--pf-t--color--black) !important;
+  --pf-v6-c-button__icon--Color: var(--pf-t--color--black) !important;
 
   @media (prefers-color-scheme: dark) {
     color: var(--pf-t--color--white) !important;
+    --pf-v6-c-button__icon--Color: var(--pf-t--color--white) !important;
   }
 }
 
@@ -662,26 +733,8 @@ spotify-status {
   border-bottom-width: 1px !important;
 }
 
-.pf-v6-x-u-text-shadow-sm {
-  text-shadow: 0 0 8px var(--pf-t--color--white);
-
-  @media (prefers-color-scheme: dark) {
-    text-shadow: 0 0 8px var(--pf-t--color--black);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .pf-v6-x-u-text--freestanding {
-    text-shadow: 0 0 4px var(--pf-t--color--black);
-    color: var(--pf-t--color--white) !important;
-    --pf-v6-c-button__icon--Color: var(--pf-t--color--white) !important;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .pf-v6-x-u-icon--freestanding {
-    --pf-v6-c-button__icon--Color: var(--pf-t--color--white) !important;
-  }
+.pf-v6-x-u-text-shadow {
+  text-shadow: var(--pf-x-shadow);
 }
 
 .pf-v6-c-card__header-main__img {
@@ -761,23 +814,7 @@ spotify-status {
 .pf-v6-c-card--transparent {
   @extend .pf-v6-x-u-blur;
 
-  background: color-mix(
-    in srgb,
-    var(--pf-x-base-color) 5%,
-    rgba(255, 255, 255, 0.5)
-  ) !important;
-
-  @media (prefers-color-scheme: dark) {
-    background: color-mix(
-      in srgb,
-      var(--pf-x-base-color) 5%,
-      rgba(41, 41, 41, 0.5)
-    ) !important;
-  }
-
-  > .pf-v6-c-card__title {
-    @extend .pf-v6-x-u-text-shadow-sm;
-  }
+  background: var(--pf-x-card-background-color) !important;
 }
 
 .pf-v6-c-page__main--index {
@@ -785,8 +822,8 @@ spotify-status {
   width: 100%;
 }
 
-.pf-v6-c-card__title > h2 {
-  font-weight: var(--pf-v6-c-card__title--FontWeight) !important;
+.pf-v6-c-card--see-also > .pf-v6-c-card__title {
+  padding-inline-start: var(--pf-t--global--spacer--md);
 }
 
 .pf-v6-u-color-100 {
@@ -931,10 +968,6 @@ spotify-status {
   }
 }
 
-.pf-v6-x-u-text--center {
-  text-align: center;
-}
-
 .twitterfeed__tweets__content img {
   @extend .pf-v6-u-mt-md;
 }
@@ -942,6 +975,17 @@ spotify-status {
 .pf-v6-x-c-project__icon {
   @extend .pf-v6-u-mr-xs;
   max-width: 2rem;
+}
+
+a > .pf-v6-c-card.pf-m-clickable {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+a:hover > .pf-v6-c-card.pf-m-clickable,
+a:focus-visible > .pf-v6-c-card.pf-m-clickable {
+  box-shadow: var(--pf-t--global--box-shadow--sm);
 }
 
 .pf-v6-x-c-name {
@@ -1025,11 +1069,19 @@ a.pf-v6-c-button.pf-m-primary,
 .pf-v6-c-page__header {
   z-index: 10;
 
-  border-bottom: var(--pf-t--global--border--width--box--default)
-    var(--pf-v6-c-card--BorderStyle) var(--pf-t--global--border--color--default);
+  border-bottom: var(--pf-t--global--border--width--box--default) solid
+    var(--pf-t--global--border--color--subtle);
+
+  transition:
+    background-color 0.25s ease,
+    border-bottom-color 0.25s ease,
+    box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease,
+    -webkit-backdrop-filter 0.25s ease;
 
   &--index {
-    border-bottom: 0;
+    border-bottom: var(--pf-t--global--border--width--box--default) solid
+      transparent;
   }
 }
 

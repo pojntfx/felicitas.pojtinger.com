@@ -1,5 +1,5 @@
 <div
-  class="pf-v6-l-grid pf-m-gutter pf-v6-u-p-xl pf-v6-u-pt-0 pf-v6-u-pt-xl-on-xl pf-v6-x-person__header {{ if not hugo.Data.integrations.github.enabled }}
+  class="pf-v6-l-grid pf-m-gutter pf-v6-u-px-lg pf-v6-u-px-0-on-xl pf-v6-x-person__header {{ if not hugo.Data.integrations.github.enabled }}
     pf-v6-x-person__header--standalone
   {{ end }}"
 >
@@ -7,19 +7,19 @@
     class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-align-items-center pf-v6-u-justify-content-center"
   >
     <h1
-      class="pf-v6-u-font-size-xl pf-v6-u-font-weight-bold pf-v6-u-mb-xs pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-x-c-name"
+      class="pf-v6-c-title pf-m-h1 pf-v6-u-mb-xs pf-v6-x-u-text-shadow pf-v6-x-m-no-highlight--dark pf-v6-x-c-name"
     >
       {{ hugo.Data.person.name }}
     </h1>
     <p
-      class="pf-v6-x-u-text-shadow-sm pf-v6-x-u-text--freestanding pf-v6-x-u-text--center"
+      class="pf-v6-x-u-text-shadow pf-v6-x-m-no-highlight--dark pf-v6-x-u-text-center"
     >
       {{ hugo.Data.person.description | safeHTML }}
     </p>
   </div>
 
   <figure
-    class="pf-v6-l-grid__item pf-m-12-col pf-m-2-col-on-lg pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-align-items-center pf-v6-u-justify-content-center pf-v6-u-p-lg pf-v6-u-p-0-on-lg"
+    class="pf-v6-l-grid__item pf-m-12-col pf-m-2-col-on-lg pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-align-items-center pf-v6-u-justify-content-center"
   >
     <div class="pf-v6-c-avatar--main__wrapper">
       <div class="pf-v6-c-skeleton pf-m-circle pf-v6-c-avatar--main__skeleton">
@@ -44,7 +44,7 @@
   </figure>
 
   <div
-    class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg pf-v6-u-mt-lg pf-v6-u-mt-0-on-lg pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center-on-md pf-v6-u-flex-direction-column pf-v6-u-flex-direction-row-on-sm"
+    class="pf-v6-l-grid__item pf-m-12-col pf-m-5-col-on-lg pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-justify-content-center-on-md pf-v6-u-flex-direction-column pf-v6-u-flex-direction-row-on-sm"
   >
     <a
       href="{{ hugo.Data.links.cta.link }}"
@@ -76,11 +76,9 @@
         class="pf-v6-c-card pf-v6-c-card--full-width pf-v6-c-card--articles pf-v6-c-card--transparent"
       >
         <div
-          class="pf-v6-c-card__title pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center pf-v6-u-py-xl"
+          class="pf-v6-c-card__title pf-v6-l-flex pf-m-justify-content-space-between pf-m-align-items-center"
         >
-          <div class="pf-v6-c-card__title-text">
-            <span>Recent Articles</span>
-          </div>
+          <h2 class="pf-v6-c-title pf-m-h2">Recent Articles</h2>
         </div>
         <div class="pf-v6-c-card__body">
           <ul class="pf-v6-l-flex pf-m-column pf-m-space-items-sm">
