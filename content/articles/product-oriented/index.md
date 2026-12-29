@@ -11,6 +11,10 @@ keywords:
   - infra
   - model
 draft: false
+fallback: true
+sites:
+  matrix:
+    languages: "**"
 ---
 
 > I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.

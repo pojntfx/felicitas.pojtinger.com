@@ -14,6 +14,10 @@ keywords:
   - smartcard
   - vsock
 draft: true
+fallback: true
+sites:
+  matrix:
+    languages: "**"
 ---
 
 - Full setup for a GNOME Boxes VM with a GNOME OS host, Fedora 45 guest, `pojntfx@vsock/3`, and guest port `3080`.

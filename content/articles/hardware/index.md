@@ -14,6 +14,10 @@ keywords:
   - rsa-4096
   - smartcard
 draft: true
+fallback: true
+sites:
+  matrix:
+    languages: "**"
 ---
 
 > - Now: post-quantum transport and phishing-resistant authentication with the classical smartcard. The SSH login stays hard to phish, and recorded sessions stay safe from store-now-decrypt-later attacks.
