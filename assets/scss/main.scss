@@ -49,6 +49,8 @@ html {
 :root {
   --pf-x-base-color: #0066cc;
   --pf-x-header-height: 69px; // Keep in sync with the rendered header height
+  --pf-x-blur-radius: 7.5px;
+  --pf-x-blur-radius--lg: 16px;
   @media (prefers-color-scheme: dark) {
     --pf-x-base-color: #92c5f9;
   }
@@ -356,8 +358,8 @@ spotify-status {
 }
 
 .pf-v6-x-u-blur {
-  backdrop-filter: blur(7.5px);
-  -webkit-backdrop-filter: blur(7.5px);
+  backdrop-filter: blur(var(--pf-x-blur-radius));
+  -webkit-backdrop-filter: blur(var(--pf-x-blur-radius));
   background: color-mix(
     in srgb,
     var(--pf-x-base-color) 5%,
@@ -413,7 +415,7 @@ spotify-status {
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
-  filter: blur(7.5px);
+  filter: blur(var(--pf-x-blur-radius));
   height: 100%;
   width: 100%;
   position: fixed;
@@ -693,6 +695,28 @@ spotify-status {
   }
 }
 
+.pf-v6-x-c-recent-articles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pf-t--global--spacer--sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media screen and (min-width: $pf-v6-global--breakpoint--sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > li:not(.pf-v6-x-c-recent-articles__more) > a {
+    display: block;
+    height: 100%;
+  }
+
+  > li .pf-v6-c-card {
+    height: 100%;
+  }
+}
+
 .pf-v6-l-gallery--max-256 {
   --pf-v6-l-gallery--GridTemplateColumns--min: 16rem;
 }
@@ -862,6 +886,12 @@ spotify-status {
   }
 }
 
+#articles > .pf-v6-c-card--articles > .pf-v6-c-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .pf-v6-c-card--articles {
   @media screen and (max-width: 1128px) {
     border-top-left-radius: 0;
@@ -871,6 +901,12 @@ spotify-status {
       border-left-width: 0;
     }
   }
+}
+
+.pf-v6-x-c-card__footer {
+  display: flex;
+  margin-top: auto;
+  padding-block-start: var(--pf-t--global--spacer--md);
 }
 
 .pf-v6-c-section--articles > .pf-v6-c-card,
@@ -954,8 +990,8 @@ spotify-status {
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  backdrop-filter: blur(7.5px);
-  -webkit-backdrop-filter: blur(7.5px);
+  backdrop-filter: blur(var(--pf-x-blur-radius));
+  -webkit-backdrop-filter: blur(var(--pf-x-blur-radius));
 }
 
 .pf-v6-c-page__main--with-effects {
@@ -1543,4 +1579,169 @@ a.pf-v6-c-button.pf-m-primary,
   100% {
     transform: rotate(360deg);
   }
+}
+
+sidebar-preview {
+  --pf-x-sidebar-preview-card-color: var(--pf-x-card-background-color);
+
+  display: block;
+}
+
+sidebar-preview
+  :is(mastodon-feed, bluesky-feed, twitter-feed)
+  > .pf-v6-c-card__title
+  > .pf-v6-c-title {
+  @include pf-v6-u-screen-reader;
+
+  position: static;
+}
+
+sidebar-preview .pf-v6-x-c-recent-articles,
+sidebar-preview .twitterfeed__tweets {
+  max-height: var(--pf-x-sidebar-preview-height, 43.5rem);
+  overflow: hidden;
+}
+
+sidebar-preview .pf-v6-x-c-recent-articles {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--pf-x-sidebar-preview-fade-height, 0px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--pf-x-sidebar-preview-fade-height, 0px)),
+    transparent
+  );
+}
+
+sidebar-preview .twitterfeed__tweets {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--pf-x-sidebar-preview-feed-fade-height, 0px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--pf-x-sidebar-preview-feed-fade-height, 0px)),
+    transparent
+  );
+}
+
+sidebar-preview #articles > .pf-v6-c-card--articles > .pf-v6-c-card__body,
+sidebar-preview .twitterfeed {
+  position: relative;
+  padding-block-end: 0;
+}
+
+sidebar-preview .pf-v6-c-card--transparent {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+sidebar-preview .pf-v6-c-card--transparent::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  background: var(--pf-x-sidebar-preview-card-color) !important;
+  -webkit-backdrop-filter: blur(var(--pf-x-blur-radius));
+  backdrop-filter: blur(var(--pf-x-blur-radius));
+  pointer-events: none;
+}
+
+sidebar-preview
+  #articles
+  > .pf-v6-c-card--articles
+  > .pf-v6-c-card__body
+  > .pf-v6-x-c-sidebar-overlay,
+sidebar-preview .twitterfeed > .pf-v6-x-c-sidebar-overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(var(--pf-x-blur-radius--lg));
+  backdrop-filter: blur(var(--pf-x-blur-radius--lg));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+  mask-image: linear-gradient(to bottom, transparent, black);
+}
+
+sidebar-preview
+  #articles
+  > .pf-v6-c-card--articles
+  > .pf-v6-c-card__body
+  > .pf-v6-x-c-sidebar-overlay {
+  height: var(--pf-x-sidebar-preview-fade-height, 0px);
+}
+
+sidebar-preview .twitterfeed > .pf-v6-x-c-sidebar-overlay {
+  height: var(--pf-x-sidebar-preview-feed-fade-height, 0px);
+}
+
+sidebar-preview
+  #articles
+  > .pf-v6-c-card--articles
+  > .pf-v6-c-card__body
+  > .pf-v6-x-c-card__footer,
+sidebar-preview .twitterfeed > .twitterfeed__footer {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 3;
+  display: flex;
+  margin: 0;
+  padding: 2rem var(--pf-t--global--spacer--md)
+    var(--pf-t--global--spacer--md);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(
+        in srgb,
+        var(--pf-x-sidebar-preview-card-color) 20%,
+        transparent
+      )
+      12%,
+    color-mix(
+        in srgb,
+        var(--pf-x-sidebar-preview-card-color) 55%,
+        transparent
+      )
+      26%,
+    color-mix(
+        in srgb,
+        var(--pf-x-sidebar-preview-card-color) 85%,
+        transparent
+      )
+      38%,
+    var(--pf-x-sidebar-preview-card-color) 50%,
+    var(--pf-x-sidebar-preview-card-color)
+  );
+  pointer-events: none;
+}
+
+sidebar-preview
+  #articles
+  > .pf-v6-c-card--articles
+  > .pf-v6-c-card__body
+  > .pf-v6-x-c-card__footer
+  .pf-v6-c-button,
+sidebar-preview .twitterfeed > .twitterfeed__footer .pf-v6-c-button {
+  pointer-events: auto;
+}
+
+sidebar-preview > .pf-v6-l-grid > .pf-v6-l-grid__item > section {
+  height: 100%;
+}
+
+sidebar-preview
+  > .pf-v6-l-grid
+  > .pf-v6-l-grid__item
+  > section
+  > .pf-v6-c-card {
+  height: 100%;
 }

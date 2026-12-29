@@ -8,3 +8,4 @@ import "./twitter-feed.js";
 import "./mastodon-feed.js";
 import "./language-menu.js";
 import "./fallback-notice.js";
+import "./sidebar-preview.js";

@@ -69,6 +69,7 @@
 {{ end }}
 
 
+<sidebar-preview>
 <div class="pf-v6-l-grid pf-m-gutter pf-v6-l-grid--max-width">
   <div class="pf-v6-l-grid__item pf-m-12-col pf-m-7-col-on-lg">
     <section id="articles">
@@ -81,55 +82,34 @@
           <h2 class="pf-v6-c-title pf-m-h2">Recent Articles</h2>
         </div>
         <div class="pf-v6-c-card__body">
-          <ul class="pf-v6-l-flex pf-m-column pf-m-space-items-sm">
+          <ul class="pf-v6-x-c-recent-articles">
             {{ range .Pages }}
               {{ if eq .Title "Articles" }}
-                {{ range first 3 .Pages }}
-                  <li>
-                    <a
-                      href="{{ .Permalink }}"
-                      class="pf-v6-u-color-100 pf-v6-x-m-no-decoration"
-                    >
-                      <div class="pf-v6-c-card pf-m-clickable">
-                        <div class="pf-v6-c-card__header pf-v6-u-p-0">
-                          <div
-                            class="pf-v6-c-card__header-main pf-v6-c-card__header-main--fluid"
-                          >
-                            <img
-                              src="{{ ((index .Resources 0).Resize `500x`).Permalink }}"
-                              alt="{{ .Params.HeaderAlt }}"
-                              class="pf-v6-c-card__header-main__img"
-                            />
-                          </div>
-                        </div>
-                        <div
-                          class="pf-v6-c-card__title pf-v6-u-pt-md pf-v6-u-pb-sm"
-                        >
-                          <div class="pf-v6-c-card__title-text">
-                            {{ .Title }}
-                          </div>
-                        </div>
-                        {{ if .Params.Excerpt }}
-                          <div class="pf-v6-c-card__body pf-v6-u-pb-sm">
-                            {{ .Params.Excerpt }}
-                          </div>
-                        {{ end }}
-                        <div class="pf-v6-c-card__footer pf-v6-u-color-200">
-                          {{ .Date | time.Format ":date_long" }}
-                        </div>
-                      </div>
-                    </a>
-                  </li>
+                {{ range first 6 .Pages }}
+                  {{ partial "recent-article-card.html" . }}
                 {{ end }}
               {{ end }}
             {{ end }}
           </ul>
-
-          <a href="/articles" class="pf-v6-c-button pf-m-link pf-v6-u-mt-lg">
-            <span class="pf-v6-c-button__icon pf-m-start">
-              <i class="fas fa-arrow-right" aria-hidden="true"></i> </span
-            >All articles</a
-          >
+          <div
+            class="pf-v6-x-c-sidebar-overlay"
+            aria-hidden="true"
+          ></div>
+          <div class="pf-v6-x-c-card__footer">
+            <a
+              href="{{ with site.GetPage "/articles" }}
+                {{ .RelPermalink }}
+              {{ else }}
+                {{ "articles" | relLangURL }}
+              {{ end }}"
+              class="pf-v6-c-button pf-m-link"
+            >
+              <span class="pf-v6-c-button__icon pf-m-start">
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </span>
+              All articles
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -146,6 +126,7 @@
     </section>
   </div>
 </div>
+</sidebar-preview>
 
 {{ if hugo.Data.integrations.github.projects }}
   <section

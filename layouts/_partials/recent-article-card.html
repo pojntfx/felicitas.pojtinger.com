@@ -1,0 +1,30 @@
+<li>
+  <a href="{{ .Permalink }}" class="pf-v6-u-color-100 pf-v6-x-m-no-decoration">
+    <div class="pf-v6-c-card pf-m-compact pf-m-clickable">
+      <div class="pf-v6-c-card__header pf-v6-u-p-0">
+        <div class="pf-v6-c-card__header-main pf-v6-c-card__header-main--fluid">
+          <img
+            src="{{ ((index .Resources 0).Resize `500x`).Permalink }}"
+            alt="{{ .Params.HeaderAlt }}"
+            class="pf-v6-c-card__header-main__img"
+          />
+        </div>
+      </div>
+      <div class="pf-v6-c-card__title pf-v6-u-pt-md pf-v6-u-pb-sm">
+        <h3 class="pf-v6-c-card__title-text">
+          {{ .Title }}
+        </h3>
+      </div>
+      {{ if .Params.Excerpt }}
+        <div class="pf-v6-c-card__body pf-v6-u-pb-sm">
+          {{ .Params.Excerpt }}
+        </div>
+      {{ end }}
+      <div
+        class="pf-v6-c-card__footer pf-v6-u-color-200 pf-v6-u-font-size-xs"
+      >
+        {{ .Date | time.Format ":date_long" }}
+      </div>
+    </div>
+  </a>
+</li>
