@@ -728,30 +728,6 @@ spotify-status {
   --pf-v6-l-gallery--GridTemplateColumns--min: 16rem;
 }
 
-.pf-v6-l-gallery--max-500 {
-  --pf-v6-l-gallery--GridTemplateColumns--min: 365px;
-
-  @media screen and (max-width: 412px) {
-    --pf-v6-l-gallery--GridTemplateColumns--min: calc(100vw-48px);
-  }
-}
-
-.pf-v6-x-u-color-light-100 {
-  color: var(--pf-t--color--white);
-}
-
-.pf-v6-x-u-color-light-200 {
-  color: #f0f0f0; // We don't have grey tones in PatternFly v6 yet
-}
-
-.pf-v6-c-label--transparent {
-  background: #fffffff5;
-}
-
-.pf-v6-x-u-no-shadow {
-  box-shadow: none;
-}
-
 .pf-v6-x-u-overflow-x-auto {
   overflow-x: auto;
 }
@@ -1099,12 +1075,147 @@ spotify-status {
   }
 }
 
-.pf-v6-x-c-project__icon {
-  @extend .pf-v6-u-mr-xs;
-  max-width: 2rem;
+.pf-v6-x-c-projects {
+  margin-block-start: var(--pf-t--global--spacer--xl);
+  padding-inline: var(--pf-t--global--spacer--lg);
+
+  @media screen and (min-width: 1200px) {
+    padding-inline: 0;
+  }
 }
 
-a > .pf-v6-c-card.pf-m-clickable {
+.pf-v6-x-c-projects__title {
+  margin: 0 0 var(--pf-t--global--spacer--md);
+}
+
+.pf-v6-x-c-projects__group + .pf-v6-x-c-projects__group {
+  margin-block-start: var(--pf-t--global--spacer--xl);
+}
+
+.pf-v6-x-c-projects__group-title {
+  margin: 0 0 var(--pf-t--global--spacer--sm);
+}
+
+.pf-v6-x-c-projects__grid {
+  --pf-v6-l-gallery--GridTemplateColumns--min: min(16rem, 100%);
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-v6-x-c-project-card__link {
+  display: block;
+  block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--pf-t--global--border--radius--medium);
+
+  &:focus-visible {
+    outline: var(--pf-t--global--focus-ring--width--offset) solid
+      var(--pf-t--global--focus-ring--color--default);
+    outline-offset: var(--pf-t--global--focus-ring--position--offset);
+  }
+
+  &:hover > .pf-v6-x-c-project-card,
+  &:focus-visible > .pf-v6-x-c-project-card {
+    --pf-v6-c-card--BorderColor: var(--pf-t--global--border--color--hover);
+
+    box-shadow: var(--pf-t--global--box-shadow--sm);
+  }
+
+  > .pf-v6-x-c-project-card {
+    block-size: 100%;
+  }
+}
+
+.pf-v6-x-c-project-card {
+  --pf-v6-c-card__title-text--Color: var(--pf-t--color--white);
+  --pf-v6-c-card__footer--Color: var(--pf-t--color--white);
+
+  color: var(--pf-t--color--white);
+}
+
+.pf-v6-x-c-project-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-t--global--spacer--sm);
+}
+
+.pf-v6-x-c-project-card__title > .pf-v6-c-card__title-text {
+  min-inline-size: 0;
+}
+
+.pf-v6-x-c-project-card__icon {
+  flex-shrink: 0;
+  max-block-size: 1.5rem;
+  max-inline-size: 1.5rem;
+  object-fit: contain;
+}
+
+.pf-v6-x-c-project-card > .pf-v6-c-card__title {
+  padding-block-start: var(--pf-t--global--spacer--md);
+}
+
+.pf-v6-x-c-project-card > .pf-v6-c-card__body {
+  padding-block-end: var(--pf-t--global--spacer--sm);
+}
+
+.pf-v6-x-c-project-card__description {
+  margin: 0 0 var(--pf-t--global--spacer--sm);
+}
+
+.pf-v6-x-c-project-card__description:last-child {
+  margin-block-end: 0;
+}
+
+.pf-v6-x-c-project-card__topics,
+.pf-v6-x-c-project-card__meta,
+.pf-v6-x-c-project-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--pf-t--global--font--size--xs);
+}
+
+.pf-v6-x-c-project-card__topics {
+  color: var(--pf-t--color--white);
+}
+
+.pf-v6-x-c-project-card > .pf-v6-c-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--sm);
+  margin-block-start: auto;
+  font-size: var(--pf-t--global--font--size--xs);
+}
+
+.pf-v6-x-c-project-card__meta > li,
+.pf-v6-x-c-project-card__stats > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-t--global--spacer--xs);
+  white-space: nowrap;
+}
+
+.pf-v6-x-c-project-card__forge-icon {
+  inline-size: 1em;
+  block-size: 1em;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.pf-v6-c-label--transparent {
+  background: #fffffff5;
+}
+
+a > .pf-v6-c-card.pf-m-clickable,
+.pf-v6-x-c-project-card__link > .pf-v6-x-c-project-card {
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
