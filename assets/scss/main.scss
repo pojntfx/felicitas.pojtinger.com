@@ -682,9 +682,16 @@ spotify-status {
 }
 
 .pf-v6-c-avatar--navbar {
-  width: 60px;
-  height: 100%;
+  width: 36px;
+  height: 36px;
   object-fit: cover;
+  filter: drop-shadow(var(--pf-x-shadow));
+}
+
+.pf-v6-c-avatar--navbar.pf-v6-x-c-avatar--profile {
+  width: 40px;
+  height: 40px;
+  margin-inline-end: 12px;
 }
 
 .pf-v6-x-m-no-highlight--dark {

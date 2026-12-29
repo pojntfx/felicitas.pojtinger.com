@@ -76,7 +76,6 @@
       title="Articles on {{ .Site.Title }}"
       href="{{ "articles/index.xml" | relLangURL }}"
     />
-
     {{ $fallback := partial "is-fallback.html" . }}
     {{ $source := . }}
     {{ $translations := slice }}
@@ -280,8 +279,8 @@
             >
               <img
                 src="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=sm"
-                alt="Profile picture of {{ hugo.Data.person.name }}"
-                class="pf-v6-c-avatar pf-v6-u-mr-md pf-v6-c-avatar--navbar"
+                alt=""
+                class="pf-v6-c-avatar pf-v6-c-avatar--navbar pf-v6-x-c-avatar--profile"
               />
               <div>
                 <span
@@ -289,17 +288,24 @@
                 >
                   {{ hugo.Data.person.name }}
                 </span>
-                <h1
-                  class="pf-v6-c-title pf-m-md pf-v6-u-display-block pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow"
-                >
-                  {{ .Title }}
-                </h1>
+                {{ if and (eq .Kind "page") (eq .Type "articles") }}
+                  <span
+                    aria-hidden="true"
+                    class="pf-v6-c-title pf-m-md pf-v6-u-display-block pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow"
+                  >
+                    {{ .Title }}
+                  </span>
+                {{ else }}
+                  <h1
+                    class="pf-v6-c-title pf-m-md pf-v6-u-display-block pf-v6-x-u-navbar__title pf-v6-x-u-text-shadow"
+                  >
+                    {{ .Title }}
+                  </h1>
+                {{ end }}
               </div>
             </a>
 
-            <div
-              class="pf-v6-u-display-flex pf-v6-u-align-items-center"
-            >
+            <div class="pf-v6-u-display-flex pf-v6-u-align-items-center">
               {{ partial "languageswitcher.html" . }}
               {{ range hugo.Data.links.navbar }}
                 <a
