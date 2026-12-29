@@ -102,7 +102,7 @@ func MastodonFeedHandler(w http.ResponseWriter, r *http.Request, server string, 
 		UserProfilePictureURL: account.AvatarStatic,
 	}
 
-	const wantToots = 4
+	const wantToots = 6
 
 	for sourceToot, err := range client.AccountStatuses(
 		r.Context(),

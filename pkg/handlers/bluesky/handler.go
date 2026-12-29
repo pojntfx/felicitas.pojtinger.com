@@ -86,7 +86,7 @@ func BlueskyFeedHandler(w http.ResponseWriter, r *http.Request, server string, a
 	posts := []Post{}
 
 	for i, sourcePost := range sourcePosts {
-		if i >= 4 {
+		if i >= 6 {
 			continue
 		}
 

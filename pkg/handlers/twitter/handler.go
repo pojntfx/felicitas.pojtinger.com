@@ -66,7 +66,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 
-		if count >= 4 {
+		if count >= 6 {
 			break
 		}
 
