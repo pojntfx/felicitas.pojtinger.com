@@ -13,6 +13,8 @@ keywords:
 draft: false
 ---
 
+> I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.
+
 This gives the foundation a UNIXy feel but still makes it possible to refer to it as a "platform" - thus, Standard Framework should be called Cluster Platform from now on. If we focus on the services (Forum, Chat, Code etc.) as much as before discoverability suffers greatly. The Cluster Platform should be product-oriented, which makes the following categories more appropriate both on the site and also in other sectors (naming schemes are just ideas):
 
 ```plaintext

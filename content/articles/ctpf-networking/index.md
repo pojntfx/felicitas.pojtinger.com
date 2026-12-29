@@ -12,6 +12,8 @@ keywords:
 draft: false
 ---
 
+> I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.
+
 ## Introduction
 
 In the ongoing effort to write Cluster Platform, the lean distributed computing system, I hit a challenge: networking.
