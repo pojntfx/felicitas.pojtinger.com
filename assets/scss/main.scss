@@ -48,11 +48,21 @@ html {
 
 :root {
   --pf-x-base-color: #0066cc;
+  --pf-x-page-overlay-background: color-mix(
+    in srgb,
+    var(--pf-x-base-color) 5%,
+    color-mix(in srgb, var(--pf-t--color--white) 50%, transparent)
+  );
   --pf-x-header-height: 69px; // Keep in sync with the rendered header height
   --pf-x-blur-radius: 7.5px;
   --pf-x-blur-radius--lg: 16px;
   @media (prefers-color-scheme: dark) {
     --pf-x-base-color: #92c5f9;
+    --pf-x-page-overlay-background: color-mix(
+      in srgb,
+      var(--pf-x-base-color) 5%,
+      color-mix(in srgb, var(--pf-t--color--gray--80) 50%, transparent)
+    );
   }
 
   @supports (color: AccentColor) {
@@ -377,11 +387,7 @@ spotify-status {
 
 .pf-v6-c-page__main--with-overlay {
   padding-top: var(--pf-x-header-height);
-  background: color-mix(
-    in srgb,
-    var(--pf-x-base-color) 5%,
-    rgba(255, 255, 255, 0.5)
-  ) !important;
+  background: transparent !important;
 
   &--grid {
     background-size: 25px 25px !important;
@@ -393,12 +399,6 @@ spotify-status {
   }
 
   @media (prefers-color-scheme: dark) {
-    background-color: color-mix(
-      in srgb,
-      var(--pf-x-base-color) 5%,
-      rgba(41, 41, 41, 0.5)
-    ) !important;
-
     &--grid {
       background-image: radial-gradient(
         circle,
@@ -409,9 +409,13 @@ spotify-status {
   }
 }
 
-.pf-v6-c-page--background::before {
-  content: "";
-  background: url($bg);
+.pf-v6-c-page__background {
+  background-image:
+    linear-gradient(
+      var(--pf-x-page-overlay-background),
+      var(--pf-x-page-overlay-background)
+    ),
+    url($bg);
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -420,6 +424,12 @@ spotify-status {
   width: 100%;
   position: fixed;
   transform: scale(1.1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pf-v6-x-c-page__background--transition {
+  display: none;
 }
 
 .pf-v6-c-card.pf-m-clickable {
