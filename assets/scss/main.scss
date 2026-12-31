@@ -1873,3 +1873,35 @@ sidebar-preview
   > .pf-v6-c-card {
   height: 100%;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html:active-view-transition {
+    background-color: transparent !important;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    display: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: site-root-fade 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  @keyframes site-root-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
