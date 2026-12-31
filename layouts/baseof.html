@@ -1,5 +1,17 @@
 {{- $defaultLanguage := "" -}}
 {{- $languages := slice -}}
+{{- $pageKind := "page" -}}
+{{- if .IsHome -}}
+  {{- $pageKind = "home" -}}
+{{- else if eq .Kind "section" -}}
+  {{- if eq .Section "articles" -}}
+    {{- $pageKind = "articles" -}}
+  {{- end -}}
+{{- else if eq .Kind "page" -}}
+  {{- if eq .Section "articles" -}}
+    {{- $pageKind = "article" -}}
+  {{- end -}}
+{{- end -}}
 {{- range hugo.Sites -}}
   {{- $languages = $languages | append .Language.Name -}}
   {{- if .Language.IsDefault -}}
@@ -12,6 +24,7 @@
   data-language="{{ .Language.Name }}"
   data-default-language="{{ $defaultLanguage }}"
   data-languages="{{ delimit $languages "," }}"
+  data-page-kind="{{ $pageKind }}"
 >
   <head>
     <meta charset="UTF-8" />

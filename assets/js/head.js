@@ -1,3 +1,5 @@
+import "./view-transitions.js";
+
 const applyTheme = () => {
   document.documentElement.classList.toggle(
     "pf-v6-theme-dark",
