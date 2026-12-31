@@ -1,3 +1,9 @@
+# Moved to Codeberg
+
+This project has moved to [Codeberg](https://codeberg.org/pojntfx/felicitas.pojtinger.com). This GitHub repository is no longer actively maintained.
+
+---
+
 # felicitas.pojtinger.com
 
 Website for Felicitas Pojtinger.
