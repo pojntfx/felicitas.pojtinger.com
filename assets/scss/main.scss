@@ -1531,6 +1531,97 @@ a.pf-v6-c-button.pf-m-primary,
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  [data-vt="footer"] {
+    view-transition-name: site-footer;
+  }
+
+  [data-vt="background"] {
+    view-transition-name: site-background;
+  }
+
+  [data-vt-card-image],
+  [data-vt-card-title],
+  [data-vt-article-image],
+  [data-vt-article-title] {
+    view-transition-class: article;
+  }
+
+  [data-vt-home-profile],
+  [data-vt-header-profile] {
+    view-transition-class: profile;
+  }
+
+  html[data-freestanding="true"]::view-transition-group(article-image),
+  html[data-freestanding="true"]::view-transition-group(article-title) {
+    display: none;
+  }
+
+  html:active-view-transition {
+    background-color: transparent !important;
+  }
+
+  html:active-view-transition .pf-v6-c-avatar--main__skeleton,
+  html:active-view-transition .pf-v6-x-c-avatar__figcaption {
+    visibility: hidden;
+  }
+
+  ::view-transition-group(site-background) {
+    z-index: -2;
+    animation: none;
+  }
+
+  ::view-transition-old(site-background) {
+    animation: none;
+    display: none;
+  }
+
+  ::view-transition-new(site-background) {
+    animation: none;
+    opacity: 1;
+  }
+
+  html:active-view-transition .pf-v6-x-c-page__background--transition {
+    display: block;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    display: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  ::view-transition-old(site-footer),
+  ::view-transition-new(site-footer) {
+    animation: none;
+  }
+
+  ::view-transition-old(site-footer) {
+    display: none;
+  }
+
+  ::view-transition-new(site-footer) {
+    opacity: 1;
+  }
+
+  ::view-transition-group(*.article),
+  ::view-transition-group(*.profile) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+}
+
 .pf-v6-c-page {
   display: block;
   height: auto;
@@ -1872,54 +1963,4 @@ sidebar-preview
   > section
   > .pf-v6-c-card {
   height: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  [data-vt-card-image],
-  [data-vt-card-title],
-  [data-vt-article-image],
-  [data-vt-article-title] {
-    view-transition-class: article;
-  }
-
-  [data-vt-home-profile],
-  [data-vt-header-profile] {
-    view-transition-class: profile;
-  }
-
-  html[data-freestanding="true"]::view-transition-group(article-image),
-  html[data-freestanding="true"]::view-transition-group(article-title) {
-    display: none;
-  }
-
-  html:active-view-transition {
-    background-color: transparent !important;
-  }
-
-  html:active-view-transition .pf-v6-c-avatar--main__skeleton,
-  html:active-view-transition .pf-v6-x-c-avatar__figcaption {
-    visibility: hidden;
-  }
-
-  ::view-transition-old(root) {
-    animation: none;
-    display: none;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-    opacity: 1;
-  }
-
-  ::view-transition-group(*.article),
-  ::view-transition-group(*.profile) {
-    animation-duration: 0.45s;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
 }
