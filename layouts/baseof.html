@@ -69,6 +69,50 @@
       {{ end }}
     {{ end }}
 
+    {{ if eq $pageKind "home" }}
+      <link
+        rel="preload"
+        as="image"
+        href="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=md"
+      />
+    {{ else }}
+      <link
+        rel="preload"
+        as="image"
+        href="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=sm"
+      />
+    {{ end }}
+
+    {{ if eq $pageKind "article" }}
+      {{ $header := (index .Resources 0).Resize "1024x" }}
+      <link
+        rel="preload"
+        as="image"
+        href="{{ $header.Permalink }}"
+        fetchpriority="high"
+      />
+      <link
+        rel="expect"
+        href="#article-title"
+        blocking="render"
+        media="(prefers-reduced-motion: no-preference)"
+      />
+    {{ else if eq $pageKind "home" }}
+      <link
+        rel="expect"
+        href="#home-content"
+        blocking="render"
+        media="(prefers-reduced-motion: no-preference)"
+      />
+    {{ else }}
+      <link
+        rel="expect"
+        href="#page-content"
+        blocking="render"
+        media="(prefers-reduced-motion: no-preference)"
+      />
+    {{ end }}
+
     {{ $icon := resources.Get "img/icon.png" }}
     {{ $icon := $icon.Process "webp" }}
     <link rel="icon" href="{{ $icon.RelPermalink }}" />
@@ -158,13 +202,14 @@
       }}
       {{ with . | js.Build $opts }}
         {{ if hugo.IsDevelopment }}
-          <script src="{{ .RelPermalink }}"></script>
+          <script src="{{ .RelPermalink }}" blocking="render"></script>
         {{ else }}
           {{ with . | fingerprint }}
             <script
               src="{{ .RelPermalink }}"
               integrity="{{ .Data.Integrity }}"
               crossorigin="anonymous"
+              blocking="render"
             ></script>
           {{ end }}
         {{ end }}
