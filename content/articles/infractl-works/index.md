@@ -18,7 +18,7 @@ sites:
     languages: "**"
 ---
 
-> I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.
+> I wrote this when I was 18 years old. Please do not take it too seriously :) I just keep it up as a historical reference.
 
 After many, many hours spend on nightly development sessions, I am proud to present a first working version of InfraCTL, the supra-cloud node, overlay network and Kubernetes cluster CLI!
 

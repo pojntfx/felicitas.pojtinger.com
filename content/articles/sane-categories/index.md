@@ -16,7 +16,7 @@ sites:
     languages: "**"
 ---
 
-> I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.
+> I wrote this when I was 18 years old. Please do not take it too seriously :) I just keep it up as a historical reference.
 
 So I tried to set up a homelab. This has been a thing that I wanted to do for a long time now; I've got some older `VT-d` capable `x86_64` laptops and desktops laying around at home gathering dust. This even includes my trusty and quite powerful former gaming PC which could serve as a useful compute node. In addition to that, my cloud computing costs have skyrocketed over the last few months, rising ~10 € per month up to nearly 40 € last month. As a student, I simply couldn't afford using this system from that point onwards.
 

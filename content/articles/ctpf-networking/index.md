@@ -16,7 +16,7 @@ sites:
     languages: "**"
 ---
 
-> I wrote this when I was 18 years old. Please do not take it too seriously. :) I just keep it up as a historical reference.
+> I wrote this when I was 18 years old. Please do not take it too seriously :) I just keep it up as a historical reference.
 
 ## Introduction
 
