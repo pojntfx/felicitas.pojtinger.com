@@ -1,121 +1,119 @@
-const storageKey = "view-transition";
-const html = document.documentElement;
-const { pageKind, languages } = html.dataset;
-const supportedLanguages = languages.split(",");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const pageKind = document.documentElement.dataset.pageKind;
+const languages = document.documentElement.dataset.languages.split(",");
+const homePatterns = [
+  new URLPattern({ pathname: "/" }),
+  ...languages.map(
+    (language) => new URLPattern({ pathname: `/${language}/` }),
+  ),
+];
+const named = new Set();
 
-const stripHash = (url) => {
-  const parsed = new URL(url, location.href);
-  parsed.hash = "";
-  return parsed.href;
+const findCard = (url) => {
+  const { pathname } = new URL(url, location.href);
+  return [...document.querySelectorAll("a[data-vt-card]")].find(
+    (card) => new URL(card.href).pathname === pathname,
+  );
 };
 
-const isSameUrl = (a, b) => stripHash(a) === stripHash(b);
-
-const getRouteSegments = (url) => {
-  const segments = new URL(url).pathname.split("/").filter(Boolean);
-  if (supportedLanguages.includes(segments[0])) {
-    segments.shift();
+const name = (element, value) => {
+  if (!element?.checkVisibility?.()) {
+    return;
   }
-  return segments;
+
+  element.style.viewTransitionName = value;
+  named.add(element);
 };
 
-const getRouteKind = (url) => {
-  const segments = getRouteSegments(url);
-  if (segments.length === 0) {
-    return "home";
+const nameArticle = () => {
+  name(document.querySelector("[data-vt-article-image]"), "article-image");
+  name(document.querySelector("[data-vt-article-title]"), "article-title");
+};
+
+const nameCard = (card) => {
+  name(card.querySelector("[data-vt-card-image]"), "article-image");
+  name(card.querySelector("[data-vt-card-title]"), "article-title");
+};
+
+const nameProfile = () => {
+  name(
+    document.querySelector(
+      pageKind === "home"
+        ? "[data-vt-home-profile]"
+        : "[data-vt-header-profile]",
+    ),
+    "profile-picture",
+  );
+};
+
+const clearNames = () => {
+  for (const element of named) {
+    element.style.removeProperty("view-transition-name");
   }
-  if (segments[0] === "articles") {
-    return segments.length === 1 ? "articles" : "article";
-  }
-  return "section";
+  named.clear();
 };
 
-const remember = (value) => {
-  try {
-    sessionStorage.setItem(storageKey, JSON.stringify(value));
-  } catch {}
-};
-
-const forget = () => {
-  try {
-    sessionStorage.removeItem(storageKey);
-  } catch {}
-};
-
-const recall = () => {
-  try {
-    const value = sessionStorage.getItem(storageKey);
-    sessionStorage.removeItem(storageKey);
-    return value ? JSON.parse(value) : null;
-  } catch {
-    return null;
-  }
-};
+const isHome = (url) => homePatterns.some((pattern) => pattern.test(url));
 
 const syncReducedMotion = () => {
   if (reducedMotion.matches) {
-    forget();
+    clearNames();
   }
 };
 
 reducedMotion.addEventListener("change", syncReducedMotion);
 syncReducedMotion();
 
-const handlePageSwap = (event) => {
+window.addEventListener("pageswap", (event) => {
   const transition = event.viewTransition;
   if (!transition || reducedMotion.matches) {
-    forget();
     return;
   }
+
+  clearNames();
 
   const targetUrl = event.activation?.entry?.url;
   if (!targetUrl || new URL(targetUrl).origin !== location.origin) {
-    forget();
     return;
   }
 
-  const targetKind = getRouteKind(targetUrl);
-  const direction =
-    (pageKind === "home") !== (targetKind === "home")
-      ? pageKind === "home"
-        ? "expand"
-        : "collapse"
-      : null;
-
-  if (direction) {
-    transition.types?.add(direction);
+  if (pageKind === "home" || isHome(targetUrl)) {
+    nameProfile();
   }
 
-  remember({
-    from: location.href,
-    to: targetUrl,
-    direction,
-  });
-};
+  const card = findCard(targetUrl);
+  if (card) {
+    nameCard(card);
+    return;
+  }
 
-const handlePageReveal = (event) => {
+  nameArticle();
+});
+
+window.addEventListener("pagereveal", (event) => {
   const transition = event.viewTransition;
-  const stored = recall();
-
-  if (
-    !transition ||
-    reducedMotion.matches ||
-    !stored ||
-    !isSameUrl(stored.to, location.href)
-  ) {
+  if (!transition || reducedMotion.matches) {
     return;
   }
 
-  const activation = window.navigation?.activation;
-  if (activation?.from && !isSameUrl(activation.from.url, stored.from)) {
-    return;
+  clearNames();
+
+  const fromUrl = window.navigation?.activation?.from?.url;
+  if (pageKind === "home" || (fromUrl && isHome(fromUrl))) {
+    nameProfile();
   }
 
-  if (stored.direction) {
-    transition.types?.add(stored.direction);
+  const article = document.querySelector(
+    "[data-vt-article-image], [data-vt-article-title]",
+  );
+  if (article) {
+    nameArticle();
+  } else {
+    const card = fromUrl ? findCard(fromUrl) : null;
+    if (card) {
+      nameCard(card);
+    }
   }
-};
 
-window.addEventListener("pageswap", handlePageSwap);
-window.addEventListener("pagereveal", handlePageReveal);
+  transition.finished.then(clearNames, clearNames);
+});

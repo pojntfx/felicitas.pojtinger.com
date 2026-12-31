@@ -2,6 +2,7 @@
 title: Mentions légales
 translationKey: legal-imprint
 updated: 2026-12-22T00:00:00+01:00
+freestanding: true
 ---
 
 ## Informations conformément au § 5 DDG

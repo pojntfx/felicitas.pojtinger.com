@@ -1879,8 +1879,30 @@ sidebar-preview
     navigation: auto;
   }
 
+  [data-vt-card-image],
+  [data-vt-card-title],
+  [data-vt-article-image],
+  [data-vt-article-title] {
+    view-transition-class: article;
+  }
+
+  [data-vt-home-profile],
+  [data-vt-header-profile] {
+    view-transition-class: profile;
+  }
+
+  html[data-freestanding="true"]::view-transition-group(article-image),
+  html[data-freestanding="true"]::view-transition-group(article-title) {
+    display: none;
+  }
+
   html:active-view-transition {
     background-color: transparent !important;
+  }
+
+  html:active-view-transition .pf-v6-c-avatar--main__skeleton,
+  html:active-view-transition .pf-v6-x-c-avatar__figcaption {
+    visibility: hidden;
   }
 
   ::view-transition-old(root) {
@@ -1890,18 +1912,14 @@ sidebar-preview
   }
 
   ::view-transition-new(root) {
-    animation: site-root-fade 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation: none;
     mix-blend-mode: normal;
     opacity: 1;
   }
 
-  @keyframes site-root-fade {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
+  ::view-transition-group(*.article),
+  ::view-transition-group(*.profile) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
 }

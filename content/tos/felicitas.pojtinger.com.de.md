@@ -2,6 +2,7 @@
 title: Nutzungsbedingungen
 translationKey: legal-tos-felicitas
 updated: 2026-12-22T00:00:00+01:00
+freestanding: true
 ---
 
 ## 1. Allgemeine Informationen

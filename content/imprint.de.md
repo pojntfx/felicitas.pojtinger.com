@@ -2,6 +2,7 @@
 title: Impressum
 translationKey: legal-imprint
 updated: 2026-12-22T00:00:00+01:00
+freestanding: true
 ---
 
 ## Angaben gemäß § 5 DDG

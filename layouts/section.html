@@ -1,8 +1,9 @@
 {{ define "main" }}
+  {{ $isArticleSection := eq .Section "articles" }}
   <main
     class="pf-v6-c-page__main pf-v6-c-page__main--with-overlay {{ if hugo.Data.effects.grid }}
       pf-v6-c-page__main--with-overlay--grid
-    {{ end }} pf-v6-x-u-blur  {{ if or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays }}
+    {{ end }} pf-v6-x-u-blur {{ if or hugo.Data.effects.fireworks hugo.Data.effects.snowfall hugo.Data.effects.rainfall hugo.Data.effects.sunrays }}
       pf-v6-c-page__main--with-effects{{ if not hugo.Data.effects.blur }}
         pf-v6-c-page__main--with-effects--without-blur
       {{ end }}
@@ -24,6 +25,7 @@
               <a
                 href="{{ .Permalink }}"
                 class="pf-v6-u-color-100 pf-v6-x-m-no-decoration"
+                {{ if $isArticleSection }}data-vt-card{{ end }}
               >
                 <div
                   class="pf-v6-c-card pf-m-compact pf-m-clickable pf-v6-u-h-100"
@@ -36,11 +38,15 @@
                         src="{{ ((index .Resources 0).Resize `500x`).Permalink }}"
                         alt="{{ .Params.HeaderAlt }}"
                         class="pf-v6-c-card__header-main__img"
+                        {{ if $isArticleSection }}data-vt-card-image{{ end }}
                       />
                     </div>
                   </div>
                   <div class="pf-v6-c-card__title pf-v6-u-pt-md pf-v6-u-pb-sm">
-                    <h2 class="pf-v6-c-card__title-text">
+                    <h2
+                      class="pf-v6-c-card__title-text"
+                      {{ if $isArticleSection }}data-vt-card-title{{ end }}
+                    >
                       {{ .Title }}
                     </h2>
                   </div>

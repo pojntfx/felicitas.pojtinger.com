@@ -12,6 +12,10 @@
     {{- $pageKind = "article" -}}
   {{- end -}}
 {{- end -}}
+{{- $freestanding := .Params.freestanding -}}
+{{- if eq .Kind "section" -}}
+  {{- $freestanding = gt (len (where .Pages "Params.freestanding" true)) 0 -}}
+{{- end -}}
 {{- range hugo.Sites -}}
   {{- $languages = $languages | append .Language.Name -}}
   {{- if .Language.IsDefault -}}
@@ -25,6 +29,7 @@
   data-default-language="{{ $defaultLanguage }}"
   data-languages="{{ delimit $languages "," }}"
   data-page-kind="{{ $pageKind }}"
+  data-freestanding="{{ $freestanding }}"
 >
   <head>
     <meta charset="UTF-8" />
@@ -301,6 +306,7 @@
                 src="{{ partial "api-base" . }}/image?url={{ hugo.Data.person.img | urlquery }}&amp;size=sm"
                 alt=""
                 class="pf-v6-c-avatar pf-v6-c-avatar--navbar pf-v6-x-c-avatar--profile"
+                data-vt-header-profile
               />
               <div>
                 <span

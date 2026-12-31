@@ -2,6 +2,7 @@
 title: Imprint
 translationKey: legal-imprint
 updated: 2026-12-22T00:00:00+01:00
+freestanding: true
 ---
 
 ## Information According to § 5 DDG
